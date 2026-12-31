@@ -26,7 +26,7 @@ export function AboutSection({ section }: AboutSectionProps) {
             {content.title}
           </h2>
           {content.image && (
-            <div className="website-image-frame my-4 aspect-[4/3] w-full max-w-xl overflow-hidden">
+            <div className="website-image-frame my-4 aspect-4/3 w-full max-w-xl overflow-hidden">
               <ResolvedImage image={content.image} fallbackLabel="About photo" />
             </div>
           )}
@@ -54,25 +54,22 @@ export function AboutSection({ section }: AboutSectionProps) {
   return (
     <section
       id="about"
-      className={`px-6 py-16 @md:px-12 @lg:px-16 @lg:py-24 ${
-        isEditorial ? "website-surface" : ""
-      }`}
+      className={`px-6 py-16 @md:px-12 @lg:px-16 @lg:py-24 ${isEditorial ? "website-surface" : ""
+        }`}
     >
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 @lg:grid-cols-12 @lg:gap-16">
         <div
-          className={`@lg:col-span-5 ${
-            imageFirst ? "@lg:order-1" : "@lg:order-2"
-          }`}
+          className={`@lg:col-span-5 ${imageFirst ? "@lg:order-1" : "@lg:order-2"
+            }`}
         >
-          <div className="website-image-frame aspect-[4/5] w-full overflow-hidden">
+          <div className="website-image-frame aspect-4/5 w-full overflow-hidden">
             <ResolvedImage image={content.image} fallbackLabel="Portrait photo" />
           </div>
         </div>
 
         <div
-          className={`flex flex-col gap-5 @lg:col-span-7 ${
-            imageFirst ? "@lg:order-2" : "@lg:order-1"
-          }`}
+          className={`flex flex-col gap-5 @lg:col-span-7 ${imageFirst ? "@lg:order-2" : "@lg:order-1"
+            }`}
         >
           {content.eyebrow && (
             <p
