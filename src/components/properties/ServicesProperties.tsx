@@ -1,8 +1,8 @@
 "use client";
 
-import { Plus, Trash2 } from "lucide-react";
 import type { ServiceItem, ServicesSection, ServicesVariant } from "@/types";
 import { useEditorStore } from "@/store/editorStore";
+import { DashedAddButton } from "@/components/ui";
 import {
   FieldGroup,
   SelectField,
@@ -10,7 +10,7 @@ import {
   TextField,
   ToggleField,
 } from "./FieldPrimitives";
-import { ImageFieldControl } from "./ImageFieldControl";
+import { ServiceItemEditor } from "./items/ServiceItemEditor";
 
 interface ServicesPropertiesProps {
   readonly section: ServicesSection;
@@ -65,14 +65,22 @@ export function ServicesProperties({ section }: ServicesPropertiesProps) {
           label="Eyebrow"
           value={section.content.eyebrow}
           onChange={(eyebrow) =>
-            updateSectionContent<"services">(section.id, { eyebrow }, `srv-eyebrow-${section.id}`)
+            updateSectionContent<"services">(
+              section.id,
+              { eyebrow },
+              `srv-eyebrow-${section.id}`
+            )
           }
         />
         <TextField
           label="Heading"
           value={section.content.title}
           onChange={(title) =>
-            updateSectionContent<"services">(section.id, { title }, `srv-title-${section.id}`)
+            updateSectionContent<"services">(
+              section.id,
+              { title },
+              `srv-title-${section.id}`
+            )
           }
         />
         <TextAreaField
@@ -80,7 +88,11 @@ export function ServicesProperties({ section }: ServicesPropertiesProps) {
           rows={2}
           value={section.content.subtitle}
           onChange={(subtitle) =>
-            updateSectionContent<"services">(section.id, { subtitle }, `srv-sub-${section.id}`)
+            updateSectionContent<"services">(
+              section.id,
+              { subtitle },
+              `srv-sub-${section.id}`
+            )
           }
         />
       </FieldGroup>
@@ -104,69 +116,16 @@ export function ServicesProperties({ section }: ServicesPropertiesProps) {
       </FieldGroup>
 
       <FieldGroup title={`Offerings (${items.length})`}>
-        <button
-          type="button"
-          onClick={addItem}
-          className="flex w-full items-center justify-center gap-1.5 rounded-md border border-dashed border-stone-300 bg-stone-50 py-2 text-xs font-medium text-stone-700 hover:border-stone-900 hover:bg-stone-100"
-        >
-          <Plus className="h-3.5 w-3.5" />
-          Add Package
-        </button>
+        <DashedAddButton label="Add Package" onClick={addItem} />
 
         <div className="space-y-4">
           {items.map((item) => (
-            <div
+            <ServiceItemEditor
               key={item.id}
-              className="space-y-2.5 rounded-lg border border-stone-200 bg-stone-50/70 p-3"
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-stone-700">
-                  {item.title || "Package"}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => removeItem(item.id)}
-                  className="rounded p-1 text-stone-400 hover:bg-red-50 hover:text-red-600"
-                  aria-label="Remove service"
-                >
-                  <Trash2 className="h-3.5 w-3.5" />
-                </button>
-              </div>
-              <TextField
-                label="Title"
-                value={item.title}
-                onChange={(title) => updateItem(item.id, { title })}
-              />
-              <TextField
-                label="Price"
-                value={item.price}
-                onChange={(price) => updateItem(item.id, { price })}
-              />
-              <TextAreaField
-                label="Description"
-                rows={2}
-                value={item.description}
-                onChange={(description) => updateItem(item.id, { description })}
-              />
-              <TextAreaField
-                label="Features (one per line)"
-                rows={3}
-                value={item.features.join("\n")}
-                onChange={(raw) =>
-                  updateItem(item.id, {
-                    features: raw
-                      .split("\n")
-                      .map((line) => line.trim())
-                      .filter(Boolean),
-                  })
-                }
-              />
-              <ImageFieldControl
-                label="Package Photo (optional)"
-                value={item.image}
-                onChange={(image) => updateItem(item.id, { image })}
-              />
-            </div>
+              item={item}
+              onUpdate={(updates) => updateItem(item.id, updates)}
+              onRemove={() => removeItem(item.id)}
+            />
           ))}
         </div>
       </FieldGroup>

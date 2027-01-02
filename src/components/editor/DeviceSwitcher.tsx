@@ -2,6 +2,7 @@
 
 import { Monitor, Smartphone, Tablet } from "lucide-react";
 import type { DeviceViewport } from "@/types";
+import { SelectablePill } from "@/components/ui";
 
 interface DeviceSwitcherProps {
   readonly value: DeviceViewport;
@@ -27,23 +28,17 @@ export function DeviceSwitcher({ value, onChange }: DeviceSwitcherProps) {
     >
       {DEVICES.map((item) => {
         const Icon = item.icon;
-        const active = value === item.id;
         return (
-          <button
+          <SelectablePill
             key={item.id}
-            type="button"
+            variant="subtle"
+            active={value === item.id}
             onClick={() => onChange(item.id)}
-            aria-pressed={active}
             title={`${item.label} view`}
-            className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition ${
-              active
-                ? "bg-white text-stone-900 shadow-2xs"
-                : "text-stone-500 hover:text-stone-900"
-            }`}
           >
             <Icon className="h-3.5 w-3.5" />
             <span className="hidden xl:inline">{item.label}</span>
-          </button>
+          </SelectablePill>
         );
       })}
     </div>

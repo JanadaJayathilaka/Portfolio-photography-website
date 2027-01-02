@@ -1,20 +1,19 @@
 "use client";
 
-import { Plus, Trash2 } from "lucide-react";
 import type {
   TestimonialItem,
   TestimonialsSection,
   TestimonialsVariant,
 } from "@/types";
 import { useEditorStore } from "@/store/editorStore";
+import { DashedAddButton } from "@/components/ui";
 import {
   FieldGroup,
   SelectField,
-  TextAreaField,
   TextField,
   ToggleField,
 } from "./FieldPrimitives";
-import { ImageFieldControl } from "./ImageFieldControl";
+import { TestimonialItemEditor } from "./items/TestimonialItemEditor";
 
 interface TestimonialsPropertiesProps {
   readonly section: TestimonialsSection;
@@ -29,7 +28,9 @@ const TESTIMONIAL_VARIANTS: readonly {
   { value: "minimal", label: "Minimal Editorial Lines" },
 ];
 
-export function TestimonialsProperties({ section }: TestimonialsPropertiesProps) {
+export function TestimonialsProperties({
+  section,
+}: TestimonialsPropertiesProps) {
   const updateSectionContent = useEditorStore((s) => s.updateSectionContent);
   const updateSectionSettings = useEditorStore((s) => s.updateSectionSettings);
 
@@ -113,56 +114,16 @@ export function TestimonialsProperties({ section }: TestimonialsPropertiesProps)
       </FieldGroup>
 
       <FieldGroup title={`Testimonials (${items.length})`}>
-        <button
-          type="button"
-          onClick={addItem}
-          className="flex w-full items-center justify-center gap-1.5 rounded-md border border-dashed border-stone-300 bg-stone-50 py-2 text-xs font-medium text-stone-700 hover:border-stone-900 hover:bg-stone-100"
-        >
-          <Plus className="h-3.5 w-3.5" />
-          Add Testimonial
-        </button>
+        <DashedAddButton label="Add Testimonial" onClick={addItem} />
 
         <div className="space-y-4">
           {items.map((item) => (
-            <div
+            <TestimonialItemEditor
               key={item.id}
-              className="space-y-2.5 rounded-lg border border-stone-200 bg-stone-50/70 p-3"
-            >
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-semibold text-stone-700">
-                  {item.author || "Quote"}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => removeItem(item.id)}
-                  className="rounded p-1 text-stone-400 hover:bg-red-50 hover:text-red-600"
-                  aria-label="Remove testimonial"
-                >
-                  <Trash2 className="h-3.5 w-3.5" />
-                </button>
-              </div>
-              <TextAreaField
-                label="Quote"
-                rows={3}
-                value={item.quote}
-                onChange={(quote) => updateItem(item.id, { quote })}
-              />
-              <TextField
-                label="Client Name"
-                value={item.author}
-                onChange={(author) => updateItem(item.id, { author })}
-              />
-              <TextField
-                label="Event / Role"
-                value={item.role}
-                onChange={(role) => updateItem(item.id, { role })}
-              />
-              <ImageFieldControl
-                label="Avatar Photo (optional)"
-                value={item.avatar}
-                onChange={(avatar) => updateItem(item.id, { avatar })}
-              />
-            </div>
+              item={item}
+              onUpdate={(updates) => updateItem(item.id, updates)}
+              onRemove={() => removeItem(item.id)}
+            />
           ))}
         </div>
       </FieldGroup>

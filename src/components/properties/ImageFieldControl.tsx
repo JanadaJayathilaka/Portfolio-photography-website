@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Image as ImageIcon, Trash2 } from "lucide-react";
 import type { ImageRef } from "@/types";
 import { ResolvedImage } from "@/components/sections/ResolvedImage";
+import { Button } from "@/components/ui";
 import { ImagePickerModal } from "./ImagePickerModal";
 
 interface ImageFieldControlProps {
@@ -27,23 +28,26 @@ export function ImageFieldControl({
           <ResolvedImage image={value} fallbackLabel="No photo" />
         </div>
         <div className="flex items-center justify-between gap-2 border-t border-stone-200 bg-white px-2.5 py-2">
-          <button
-            type="button"
+          <Button
+            variant="primary"
+            size="xs"
+            radius="sm"
+            className="gap-1.5 px-2.5"
             onClick={() => setIsPickerOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded bg-stone-900 px-2.5 py-1 text-[11px] font-medium text-white transition hover:bg-stone-800"
           >
             <ImageIcon className="h-3 w-3" />
             {value ? "Replace / Crop" : "Choose Image"}
-          </button>
+          </Button>
           {value && (
-            <button
-              type="button"
+            <Button
+              variant="dangerGhost"
+              size="xs"
+              radius="sm"
               onClick={() => onChange(null)}
-              className="inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-medium text-stone-500 transition hover:bg-red-50 hover:text-red-600"
             >
               <Trash2 className="h-3 w-3" />
               Remove
-            </button>
+            </Button>
           )}
         </div>
       </div>

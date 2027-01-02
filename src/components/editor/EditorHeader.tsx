@@ -1,25 +1,19 @@
 "use client";
 
-import { useRef, useState } from "react";
-import Link from "next/link";
-import {
-  AlertTriangle,
-  ArrowLeft,
-  CheckCircle2,
-  Download,
-  ExternalLink,
-  Loader2,
-  Redo2,
-  RotateCcw,
-  Undo2,
-  Upload,
-} from "lucide-react";
+import { useState } from "react";
+import { ArrowLeft, ExternalLink, RotateCcw } from "lucide-react";
 import {
   downloadProjectJson,
   parseImportedProjectJson,
 } from "@/lib/importExport/projectSerializer";
 import { useEditorStore } from "@/store/editorStore";
+import { FeedbackBanner } from "@/components/common/FeedbackBanner";
+import { Button, ButtonLink } from "@/components/ui";
 import { DeviceSwitcher } from "./DeviceSwitcher";
+import { SaveStatusBadge } from "./SaveStatusBadge";
+import { HistoryControls } from "./HistoryControls";
+import { ProjectBackupControls } from "./ProjectBackupControls";
+import { ResetConfirmModal } from "./ResetConfirmModal";
 
 export function EditorHeader() {
   const website = useEditorStore((s) => s.website);
@@ -42,8 +36,6 @@ export function EditorHeader() {
     type: "error" | "success";
     message: string;
   } | null>(null);
-
-  const importInputRef = useRef<HTMLInputElement>(null);
 
   if (!website) return null;
 
@@ -75,20 +67,24 @@ export function EditorHeader() {
     }
   };
 
+  const bannerMessage =
+    importFeedback?.message ?? (saveStatus === "error" ? saveError : null);
+
   return (
     <>
       <header className="z-30 flex h-14 shrink-0 items-center justify-between gap-3 border-b border-stone-200 bg-white px-4">
-        {/* Left: Navigation & Project Title */}
         <div className="flex min-w-0 items-center gap-3">
-          <Link
+          <ButtonLink
             href="/templates"
+            variant="ghost"
+            size="sm"
+            className="px-2"
             onClick={() => flushSave()}
-            className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-xs font-medium text-stone-600 transition hover:bg-stone-100 hover:text-stone-900"
             title="Back to templates"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Templates</span>
-          </Link>
+          </ButtonLink>
 
           <span className="h-4 w-px bg-stone-200" />
 
@@ -100,177 +96,66 @@ export function EditorHeader() {
             className="w-36 truncate rounded px-2 py-1 text-sm font-semibold text-stone-900 transition hover:bg-stone-100 focus:bg-stone-100 focus:outline-none sm:w-52"
           />
 
-          {/* Save Status Indicator */}
-          <div className="hidden items-center gap-1.5 text-xs md:flex">
-            {saveStatus === "saving" && (
-              <span className="inline-flex items-center gap-1 text-stone-500">
-                <Loader2 className="h-3 w-3 animate-spin" />
-                Saving…
-              </span>
-            )}
-            {saveStatus === "saved" && (
-              <span className="inline-flex items-center gap-1 text-emerald-700">
-                <CheckCircle2 className="h-3.5 w-3.5" />
-                Saved locally
-              </span>
-            )}
-            {saveStatus === "error" && (
-              <span
-                className="inline-flex items-center gap-1 text-red-600"
-                title={saveError ?? "Failed to save"}
-              >
-                <AlertTriangle className="h-3.5 w-3.5" />
-                Save failed
-              </span>
-            )}
-          </div>
+          <SaveStatusBadge status={saveStatus} errorMessage={saveError} />
         </div>
 
-        {/* Center: Device Switcher */}
         <div className="flex items-center">
           <DeviceSwitcher value={device} onChange={setDevice} />
         </div>
 
-        {/* Right: History, Backup, Reset, Preview */}
         <div className="flex items-center gap-1.5">
-          <div className="flex items-center rounded-md border border-stone-200 bg-stone-50 p-0.5">
-            <button
-              type="button"
-              onClick={undo}
-              disabled={!canUndo}
-              title="Undo (Ctrl+Z)"
-              aria-label="Undo"
-              className="rounded p-1.5 text-stone-700 transition hover:bg-white disabled:opacity-35"
-            >
-              <Undo2 className="h-3.5 w-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={redo}
-              disabled={!canRedo}
-              title="Redo (Ctrl+Y)"
-              aria-label="Redo"
-              className="rounded p-1.5 text-stone-700 transition hover:bg-white disabled:opacity-35"
-            >
-              <Redo2 className="h-3.5 w-3.5" />
-            </button>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => downloadProjectJson(website)}
-            title="Export project JSON backup"
-            className="hidden items-center gap-1.5 rounded-md border border-stone-200 bg-white px-2.5 py-1.5 text-xs font-medium text-stone-700 transition hover:bg-stone-100 lg:inline-flex"
-          >
-            <Download className="h-3.5 w-3.5" />
-            Export
-          </button>
-
-          <input
-            ref={importInputRef}
-            type="file"
-            accept="application/json,.json"
-            className="hidden"
-            onChange={(e) => {
-              void handleImportFile(e.target.files?.[0]);
-              e.target.value = "";
-            }}
+          <HistoryControls
+            canUndo={canUndo}
+            canRedo={canRedo}
+            onUndo={undo}
+            onRedo={redo}
           />
-          <button
-            type="button"
-            onClick={() => importInputRef.current?.click()}
-            title="Import project JSON backup"
-            className="hidden items-center gap-1.5 rounded-md border border-stone-200 bg-white px-2.5 py-1.5 text-xs font-medium text-stone-700 transition hover:bg-stone-100 lg:inline-flex"
-          >
-            <Upload className="h-3.5 w-3.5" />
-            Import
-          </button>
 
-          <button
-            type="button"
+          <ProjectBackupControls
+            onExport={() => downloadProjectJson(website)}
+            onImportFile={(file) => void handleImportFile(file)}
+          />
+
+          <Button
+            variant="dangerOutline"
+            size="sm"
+            className="px-2.5"
             onClick={() => setConfirmResetOpen(true)}
             title="Reset project to original template defaults"
-            className="inline-flex items-center gap-1.5 rounded-md border border-stone-200 bg-white px-2.5 py-1.5 text-xs font-medium text-stone-700 transition hover:border-red-200 hover:bg-red-50 hover:text-red-700"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Reset</span>
-          </button>
+          </Button>
 
-          <Link
+          <ButtonLink
             href={`/preview/${website.id}`}
+            variant="primary"
+            size="sm"
+            className="px-3.5 font-semibold"
             onClick={() => flushSave()}
-            className="inline-flex items-center gap-1.5 rounded-md bg-stone-900 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-stone-800"
           >
             <span>Preview</span>
             <ExternalLink className="h-3.5 w-3.5" />
-          </Link>
+          </ButtonLink>
         </div>
       </header>
 
-      {/* Storage or Import Feedback Banner */}
-      {(saveStatus === "error" && saveError) || importFeedback ? (
-        <div
-          className={`flex items-center justify-between px-4 py-2 text-xs ${
-            importFeedback?.type === "success"
-              ? "bg-emerald-50 text-emerald-800"
-              : "bg-red-50 text-red-700"
-          }`}
-        >
-          <span>{importFeedback?.message ?? saveError}</span>
-          {importFeedback && (
-            <button
-              type="button"
-              onClick={() => setImportFeedback(null)}
-              className="font-semibold underline"
-            >
-              Dismiss
-            </button>
-          )}
-        </div>
-      ) : null}
-
-      {/* Reset Confirmation Modal */}
-      {confirmResetOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs"
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setConfirmResetOpen(false)}
-        >
-          <div
-            className="w-full max-w-sm rounded-xl bg-white p-6 shadow-xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <h3 className="text-base font-semibold text-stone-900">
-              Reset to template defaults?
-            </h3>
-            <p className="mt-2 text-xs leading-relaxed text-stone-600">
-              This will restore all sections, text, and theme colors back to the
-              original template configuration. You can still press Undo
-              immediately afterward if you change your mind.
-            </p>
-            <div className="mt-5 flex justify-end gap-2">
-              <button
-                type="button"
-                onClick={() => setConfirmResetOpen(false)}
-                className="rounded-md border border-stone-200 px-3.5 py-2 text-xs font-medium text-stone-700 hover:bg-stone-100"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  resetWebsite();
-                  setConfirmResetOpen(false);
-                }}
-                className="rounded-md bg-red-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-red-700"
-              >
-                Reset Project
-              </button>
-            </div>
-          </div>
-        </div>
+      {bannerMessage && (
+        <FeedbackBanner
+          message={bannerMessage}
+          variant={importFeedback?.type ?? "error"}
+          onDismiss={importFeedback ? () => setImportFeedback(null) : undefined}
+        />
       )}
+
+      <ResetConfirmModal
+        isOpen={confirmResetOpen}
+        onCancel={() => setConfirmResetOpen(false)}
+        onConfirm={() => {
+          resetWebsite();
+          setConfirmResetOpen(false);
+        }}
+      />
     </>
   );
 }

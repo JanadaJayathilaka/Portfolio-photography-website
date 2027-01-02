@@ -3,6 +3,8 @@
 import type { Website } from "@/types";
 import { buildThemeCssVariables } from "@/lib/theme/themeStyle";
 import { SectionRenderer } from "./SectionRenderer";
+import { PortfolioHeader } from "./PortfolioHeader";
+import { PortfolioFooter } from "./PortfolioFooter";
 
 interface WebsiteRendererProps {
   readonly website: Website;
@@ -24,42 +26,20 @@ export function WebsiteRenderer({
 }: WebsiteRendererProps) {
   const themeStyle = buildThemeCssVariables(website.theme);
   const visibleSections = website.sections.filter((s) => s.visible);
-
   const navLinks = visibleSections.filter((s) => s.type !== "hero");
+  const brandName = website.photographerName || website.name;
 
   return (
     <div
       className="website-preview @container min-h-full w-full transition-colors duration-200"
       style={themeStyle}
     >
-      {/* Top Portfolio Navigation Bar */}
-      <header className="border-b border-current/10 px-6 py-5 @md:px-12 @lg:px-16">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
-          <span className="website-heading text-lg font-medium tracking-wide @md:text-xl">
-            {website.photographerName || website.name}
-          </span>
-          <nav
-            aria-label="Portfolio sections"
-            className="hidden items-center gap-6 @md:flex"
-          >
-            {navLinks.map((sec) => (
-              <a
-                key={sec.id}
-                href={editable ? undefined : `#${sec.type}`}
-                onClick={(e) => {
-                  if (editable) {
-                    e.preventDefault();
-                    onSelectSection?.(sec.id);
-                  }
-                }}
-                className="website-muted text-xs font-medium tracking-[0.16em] uppercase transition-opacity hover:opacity-100"
-              >
-                {sec.label}
-              </a>
-            ))}
-          </nav>
-        </div>
-      </header>
+      <PortfolioHeader
+        brandName={brandName}
+        navLinks={navLinks}
+        editable={editable}
+        onSelectSection={onSelectSection}
+      />
 
       <main>
         {visibleSections.length === 0 ? (
@@ -84,17 +64,7 @@ export function WebsiteRenderer({
         )}
       </main>
 
-      {/* Portfolio Footer */}
-      <footer className="border-t border-current/10 px-6 py-10 @md:px-12 @lg:px-16">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 text-center @sm:flex-row @sm:text-left">
-          <span className="website-heading text-sm">
-            {website.photographerName || website.name}
-          </span>
-          <span className="website-muted text-xs">
-            © {new Date().getFullYear()} All rights reserved · Built with Lumina
-          </span>
-        </div>
-      </footer>
+      <PortfolioFooter brandName={brandName} />
     </div>
   );
 }

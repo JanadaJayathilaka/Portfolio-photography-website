@@ -1,10 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowDown, ArrowUp, Image as ImageIcon, Plus, Trash2 } from "lucide-react";
-import type { GalleryItem, GallerySection, GalleryVariant, ImageRef } from "@/types";
+import type {
+  GalleryItem,
+  GallerySection,
+  GalleryVariant,
+  ImageRef,
+} from "@/types";
 import { useEditorStore } from "@/store/editorStore";
-import { ResolvedImage } from "@/components/sections/ResolvedImage";
+import { DashedAddButton } from "@/components/ui";
 import {
   FieldGroup,
   SelectField,
@@ -13,6 +17,7 @@ import {
   ToggleField,
 } from "./FieldPrimitives";
 import { ImagePickerModal } from "./ImagePickerModal";
+import { GalleryItemEditor } from "./items/GalleryItemEditor";
 
 interface GalleryPropertiesProps {
   readonly section: GallerySection;
@@ -85,14 +90,22 @@ export function GalleryProperties({ section }: GalleryPropertiesProps) {
           label="Eyebrow"
           value={section.content.eyebrow}
           onChange={(eyebrow) =>
-            updateSectionContent<"gallery">(section.id, { eyebrow }, `gal-eyebrow-${section.id}`)
+            updateSectionContent<"gallery">(
+              section.id,
+              { eyebrow },
+              `gal-eyebrow-${section.id}`
+            )
           }
         />
         <TextField
           label="Section Title"
           value={section.content.title}
           onChange={(title) =>
-            updateSectionContent<"gallery">(section.id, { title }, `gal-title-${section.id}`)
+            updateSectionContent<"gallery">(
+              section.id,
+              { title },
+              `gal-title-${section.id}`
+            )
           }
         />
         <TextAreaField
@@ -100,7 +113,11 @@ export function GalleryProperties({ section }: GalleryPropertiesProps) {
           rows={2}
           value={section.content.subtitle}
           onChange={(subtitle) =>
-            updateSectionContent<"gallery">(section.id, { subtitle }, `gal-sub-${section.id}`)
+            updateSectionContent<"gallery">(
+              section.id,
+              { subtitle },
+              `gal-sub-${section.id}`
+            )
           }
         />
       </FieldGroup>
@@ -151,85 +168,24 @@ export function GalleryProperties({ section }: GalleryPropertiesProps) {
       </FieldGroup>
 
       <FieldGroup title={`Photographs (${items.length})`}>
-        <button
-          type="button"
+        <DashedAddButton
+          label="Add Photo(s) to Gallery"
           onClick={() => setPickerTargetId("NEW")}
-          className="flex w-full items-center justify-center gap-1.5 rounded-md border border-dashed border-stone-300 bg-stone-50 py-2 text-xs font-medium text-stone-700 transition hover:border-stone-900 hover:bg-stone-100"
-        >
-          <Plus className="h-3.5 w-3.5" />
-          Add Photo(s) to Gallery
-        </button>
+        />
 
         <div className="space-y-2.5">
           {items.map((item, idx) => (
-            <div
+            <GalleryItemEditor
               key={item.id}
-              className="rounded-lg border border-stone-200 bg-white p-2.5 shadow-2xs"
-            >
-              <div className="flex gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setPickerTargetId(item.id)}
-                  className="group relative h-16 w-16 shrink-0 overflow-hidden rounded bg-stone-100"
-                  title="Replace photo"
-                >
-                  <ResolvedImage image={item.image} />
-                  <span className="absolute inset-0 flex items-center justify-center bg-black/50 text-white opacity-0 transition group-hover:opacity-100">
-                    <ImageIcon className="h-4 w-4" />
-                  </span>
-                </button>
-                <div className="min-w-0 flex-1 space-y-1.5">
-                  <input
-                    type="text"
-                    value={item.caption}
-                    onChange={(e) =>
-                      updateItem(item.id, { caption: e.target.value })
-                    }
-                    placeholder="Caption"
-                    className="w-full rounded border border-stone-200 px-2 py-1 text-xs focus:border-stone-900 focus:outline-none"
-                  />
-                  <input
-                    type="text"
-                    value={item.category}
-                    onChange={(e) =>
-                      updateItem(item.id, { category: e.target.value })
-                    }
-                    placeholder="Category"
-                    className="w-full rounded border border-stone-200 px-2 py-1 text-[11px] text-stone-600 focus:border-stone-900 focus:outline-none"
-                  />
-                </div>
-              </div>
-              <div className="mt-2 flex items-center justify-between border-t border-stone-100 pt-1.5">
-                <div className="flex gap-1">
-                  <button
-                    type="button"
-                    disabled={idx === 0}
-                    onClick={() => moveItem(idx, -1)}
-                    className="rounded p-1 text-stone-500 hover:bg-stone-100 disabled:opacity-30"
-                    aria-label="Move photo up"
-                  >
-                    <ArrowUp className="h-3.5 w-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    disabled={idx === items.length - 1}
-                    onClick={() => moveItem(idx, 1)}
-                    className="rounded p-1 text-stone-500 hover:bg-stone-100 disabled:opacity-30"
-                    aria-label="Move photo down"
-                  >
-                    <ArrowDown className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => removeItem(item.id)}
-                  className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] text-stone-500 hover:bg-red-50 hover:text-red-600"
-                >
-                  <Trash2 className="h-3 w-3" />
-                  Remove
-                </button>
-              </div>
-            </div>
+              item={item}
+              isFirst={idx === 0}
+              isLast={idx === items.length - 1}
+              onReplaceImage={() => setPickerTargetId(item.id)}
+              onUpdate={(updates) => updateItem(item.id, updates)}
+              onMoveUp={() => moveItem(idx, -1)}
+              onMoveDown={() => moveItem(idx, 1)}
+              onRemove={() => removeItem(item.id)}
+            />
           ))}
         </div>
       </FieldGroup>
@@ -246,9 +202,7 @@ export function GalleryProperties({ section }: GalleryPropertiesProps) {
             updateItem(pickerTargetId, { image });
           }
         }}
-        onApplyMultiple={(images) => {
-          addImages(images);
-        }}
+        onApplyMultiple={addImages}
       />
     </div>
   );

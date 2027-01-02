@@ -1,8 +1,8 @@
 "use client";
 
-import { Plus, Trash2 } from "lucide-react";
 import type { ContactSection, ContactVariant, SocialLink } from "@/types";
 import { useEditorStore } from "@/store/editorStore";
+import { DashedAddButton } from "@/components/ui";
 import {
   FieldGroup,
   SelectField,
@@ -10,6 +10,7 @@ import {
   TextField,
   ToggleField,
 } from "./FieldPrimitives";
+import { SocialLinkItemEditor } from "./items/SocialLinkItemEditor";
 
 interface ContactPropertiesProps {
   readonly section: ContactSection;
@@ -42,7 +43,11 @@ export function ContactProperties({ section }: ContactPropertiesProps) {
     updateSectionContent<"contact">(section.id, {
       socialLinks: [
         ...socialLinks,
-        { platform: "instagram", label: "Instagram", url: "https://instagram.com" },
+        {
+          platform: "instagram",
+          label: "Instagram",
+          url: "https://instagram.com",
+        },
       ],
     });
   };
@@ -60,14 +65,22 @@ export function ContactProperties({ section }: ContactPropertiesProps) {
           label="Eyebrow"
           value={section.content.eyebrow}
           onChange={(eyebrow) =>
-            updateSectionContent<"contact">(section.id, { eyebrow }, `contact-eyebrow-${section.id}`)
+            updateSectionContent<"contact">(
+              section.id,
+              { eyebrow },
+              `contact-eyebrow-${section.id}`
+            )
           }
         />
         <TextField
           label="Heading"
           value={section.content.title}
           onChange={(title) =>
-            updateSectionContent<"contact">(section.id, { title }, `contact-title-${section.id}`)
+            updateSectionContent<"contact">(
+              section.id,
+              { title },
+              `contact-title-${section.id}`
+            )
           }
         />
         <TextAreaField
@@ -75,7 +88,11 @@ export function ContactProperties({ section }: ContactPropertiesProps) {
           rows={3}
           value={section.content.description}
           onChange={(description) =>
-            updateSectionContent<"contact">(section.id, { description }, `contact-desc-${section.id}`)
+            updateSectionContent<"contact">(
+              section.id,
+              { description },
+              `contact-desc-${section.id}`
+            )
           }
         />
       </FieldGroup>
@@ -86,21 +103,33 @@ export function ContactProperties({ section }: ContactPropertiesProps) {
           type="email"
           value={section.content.email}
           onChange={(email) =>
-            updateSectionContent<"contact">(section.id, { email }, `contact-email-${section.id}`)
+            updateSectionContent<"contact">(
+              section.id,
+              { email },
+              `contact-email-${section.id}`
+            )
           }
         />
         <TextField
           label="Phone"
           value={section.content.phone}
           onChange={(phone) =>
-            updateSectionContent<"contact">(section.id, { phone }, `contact-phone-${section.id}`)
+            updateSectionContent<"contact">(
+              section.id,
+              { phone },
+              `contact-phone-${section.id}`
+            )
           }
         />
         <TextField
           label="Location"
           value={section.content.location}
           onChange={(location) =>
-            updateSectionContent<"contact">(section.id, { location }, `contact-loc-${section.id}`)
+            updateSectionContent<"contact">(
+              section.id,
+              { location },
+              `contact-loc-${section.id}`
+            )
           }
         />
         <TextField
@@ -119,44 +148,18 @@ export function ContactProperties({ section }: ContactPropertiesProps) {
       <FieldGroup title="Social Links">
         <div className="space-y-2.5">
           {socialLinks.map((link, idx) => (
-            <div
+            <SocialLinkItemEditor
               key={idx}
-              className="space-y-2 rounded-lg border border-stone-200 bg-stone-50/70 p-2.5"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <input
-                  type="text"
-                  value={link.label}
-                  onChange={(e) => updateLink(idx, { label: e.target.value })}
-                  placeholder="Label (e.g. Instagram)"
-                  className="flex-1 rounded border border-stone-200 bg-white px-2 py-1 text-xs"
-                />
-                <button
-                  type="button"
-                  onClick={() => removeLink(idx)}
-                  className="rounded p-1 text-stone-400 hover:bg-red-50 hover:text-red-600"
-                  aria-label="Remove social link"
-                >
-                  <Trash2 className="h-3.5 w-3.5" />
-                </button>
-              </div>
-              <input
-                type="url"
-                value={link.url}
-                onChange={(e) => updateLink(idx, { url: e.target.value })}
-                placeholder="https://..."
-                className="w-full rounded border border-stone-200 bg-white px-2 py-1 text-xs text-stone-600"
-              />
-            </div>
+              link={link}
+              onUpdate={(updates) => updateLink(idx, updates)}
+              onRemove={() => removeLink(idx)}
+            />
           ))}
-          <button
-            type="button"
+          <DashedAddButton
+            label="Add Social Link"
             onClick={addLink}
-            className="flex w-full items-center justify-center gap-1.5 rounded-md border border-dashed border-stone-300 bg-stone-50 py-1.5 text-xs font-medium text-stone-700 hover:border-stone-900"
-          >
-            <Plus className="h-3.5 w-3.5" />
-            Add Social Link
-          </button>
+            className="py-1.5"
+          />
         </div>
       </FieldGroup>
 
