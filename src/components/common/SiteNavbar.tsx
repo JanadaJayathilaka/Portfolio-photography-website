@@ -8,7 +8,7 @@ export function SiteNavbar() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-10">
         <Link href="/" className="inline-flex items-center gap-2.5">
           <BrandLogo size="md" />
-          <span className="font-serif text-xl font-medium tracking-tight text-stone-900">
+          <span className="font-sans text-xl font-semibold tracking-tight text-stone-900">
             Lumina
           </span>
         </Link>

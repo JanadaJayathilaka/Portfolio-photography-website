@@ -36,7 +36,7 @@ export function TemplateCard({
         <div className="absolute right-4 bottom-3.5 left-4 flex items-end justify-between text-white">
           <div>
             <Chip variant="glass">{template.audience}</Chip>
-            <h2 className="mt-1.5 font-serif text-2xl font-normal">
+            <h2 className="mt-1.5 font-sans text-2xl font-semibold tracking-tight">
               {template.name}
             </h2>
           </div>

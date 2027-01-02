@@ -57,7 +57,7 @@ export function FeaturesSection() {
       <div className="mx-auto max-w-7xl">
         <div className="max-w-2xl">
           <Eyebrow>Built for Photographers</Eyebrow>
-          <h2 className="mt-1 font-serif text-3xl font-normal text-stone-900 sm:text-4xl">
+          <h2 className="mt-1 font-sans text-3xl font-semibold tracking-tight text-stone-900 sm:text-4xl">
             Every Tool You Need, Without the Clutter
           </h2>
         </div>

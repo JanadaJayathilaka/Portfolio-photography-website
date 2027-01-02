@@ -12,7 +12,7 @@ export function PreviewErrorState({ message }: PreviewErrorStateProps) {
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-amber-50 text-amber-700">
           <AlertCircle className="h-6 w-6" />
         </div>
-        <h1 className="mt-4 font-serif text-2xl font-medium text-stone-900">
+        <h1 className="mt-4 font-sans text-2xl font-semibold tracking-tight text-stone-900">
           Preview Unavailable
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-stone-600">{message}</p>

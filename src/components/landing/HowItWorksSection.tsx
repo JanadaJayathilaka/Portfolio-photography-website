@@ -31,7 +31,7 @@ export function HowItWorksSection() {
     >
       <div className="mx-auto max-w-5xl text-center">
         <Eyebrow>Simple Workflow</Eyebrow>
-        <h2 className="mt-1 font-serif text-3xl font-normal text-stone-900 sm:text-4xl">
+        <h2 className="mt-1 font-sans text-3xl font-semibold tracking-tight text-stone-900 sm:text-4xl">
           From Template to Live Preview in Three Steps
         </h2>
 

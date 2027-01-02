@@ -39,7 +39,9 @@ export function TemplatePreviewModal({
     >
       <div className="flex h-14 shrink-0 items-center justify-between border-b border-stone-800 bg-stone-950 px-5 text-white">
         <div className="flex items-center gap-3">
-          <span className="font-serif text-lg">{template.name}</span>
+          <span className="font-sans text-lg font-semibold">
+            {template.name}
+          </span>
           <span className="hidden text-xs text-stone-400 sm:inline">
             {template.audience}
           </span>

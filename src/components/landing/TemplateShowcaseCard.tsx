@@ -21,7 +21,7 @@ export function TemplateShowcaseCard({ template }: TemplateShowcaseCardProps) {
       </div>
       <div className="p-3.5">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="font-serif text-base text-stone-900">
+          <h3 className="font-sans text-base font-semibold text-stone-900">
             {template.name}
           </h3>
           <span

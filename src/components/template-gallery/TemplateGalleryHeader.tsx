@@ -9,7 +9,7 @@ export function TemplateGalleryHeader() {
           <Sparkles className="h-3.5 w-3.5" />
           Five Curated Starting Points
         </Eyebrow>
-        <h1 className="font-serif text-4xl font-normal tracking-tight text-stone-900 sm:text-5xl">
+        <h1 className="font-sans text-4xl font-semibold tracking-tight text-stone-900 sm:text-5xl">
           Choose a Photography Template
         </h1>
         <p className="text-sm leading-relaxed text-stone-600 sm:text-base">

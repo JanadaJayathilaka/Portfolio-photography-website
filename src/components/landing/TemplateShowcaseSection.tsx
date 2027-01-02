@@ -17,7 +17,7 @@ export function TemplateShowcaseSection({
         <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <Eyebrow>Curated Collection</Eyebrow>
-            <h2 className="mt-1 font-serif text-3xl font-normal text-stone-900 sm:text-4xl">
+            <h2 className="mt-1 font-sans text-3xl font-semibold tracking-tight text-stone-900 sm:text-4xl">
               Five Distinct Photography Aesthetics
             </h2>
           </div>

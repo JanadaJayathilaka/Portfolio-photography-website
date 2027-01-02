@@ -17,7 +17,7 @@ export function LandingHero({ templates }: LandingHeroProps) {
               <Sparkles className="h-3.5 w-3.5 text-amber-700" />
               Guest-Based · Zero Sign-Up Required
             </Chip>
-            <h1 className="font-serif text-5xl leading-[1.06] font-normal tracking-tight text-stone-900 sm:text-6xl">
+            <h1 className="font-sans text-5xl leading-[1.08] font-semibold tracking-tight text-stone-900 sm:text-6xl">
               Photography Websites Crafted for Visual Storytellers
             </h1>
             <p className="max-w-xl text-base leading-relaxed text-stone-600 sm:text-lg">
