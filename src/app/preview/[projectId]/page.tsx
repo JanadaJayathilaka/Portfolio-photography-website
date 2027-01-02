@@ -10,7 +10,7 @@ async function PreviewRouteContent({ params }: PreviewPageProps) {
   return <PreviewClient projectId={projectId} />;
 }
 
-export default function PreviewPage({ params }: PreviewPageProps) {
+const PreviewPage = ({ params }: PreviewPageProps) => {
   return (
     <Suspense
       fallback={
@@ -22,4 +22,6 @@ export default function PreviewPage({ params }: PreviewPageProps) {
       <PreviewRouteContent params={params} />
     </Suspense>
   );
-}
+};
+
+export default PreviewPage;

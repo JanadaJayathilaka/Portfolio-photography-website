@@ -10,12 +10,12 @@ interface HistoryControlsProps {
   readonly onRedo: () => void;
 }
 
-export function HistoryControls({
+export const HistoryControls = ({
   canUndo,
   canRedo,
   onUndo,
   onRedo,
-}: HistoryControlsProps) {
+}: HistoryControlsProps) => {
   return (
     <div className="flex items-center rounded-md border border-stone-200 bg-stone-50 p-0.5">
       <IconButton
@@ -42,4 +42,4 @@ export function HistoryControls({
       </IconButton>
     </div>
   );
-}
+};

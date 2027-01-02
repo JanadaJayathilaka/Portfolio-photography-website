@@ -28,9 +28,9 @@ const TESTIMONIAL_VARIANTS: readonly {
   { value: "minimal", label: "Minimal Editorial Lines" },
 ];
 
-export function TestimonialsProperties({
+export const TestimonialsProperties = ({
   section,
-}: TestimonialsPropertiesProps) {
+}: TestimonialsPropertiesProps) => {
   const updateSectionContent = useEditorStore((s) => s.updateSectionContent);
   const updateSectionSettings = useEditorStore((s) => s.updateSectionSettings);
 
@@ -129,4 +129,4 @@ export function TestimonialsProperties({
       </FieldGroup>
     </div>
   );
-}
+};

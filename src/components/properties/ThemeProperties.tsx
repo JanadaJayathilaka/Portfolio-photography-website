@@ -11,7 +11,7 @@ import {
 } from "./FieldPrimitives";
 import { ColorPresetList } from "./items/ColorPresetList";
 
-export function ThemeProperties() {
+export const ThemeProperties = () => {
   const website = useEditorStore((s) => s.website);
   const updateTheme = useEditorStore((s) => s.updateTheme);
   const updateProjectMeta = useEditorStore((s) => s.updateProjectMeta);
@@ -105,4 +105,4 @@ export function ThemeProperties() {
       </FieldGroup>
     </div>
   );
-}
+};

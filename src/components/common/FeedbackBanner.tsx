@@ -9,12 +9,12 @@ interface FeedbackBannerProps {
   readonly className?: string;
 }
 
-export function FeedbackBanner({
+export const FeedbackBanner = ({
   message,
   variant = "error",
   onDismiss,
   className = "",
-}: FeedbackBannerProps) {
+}: FeedbackBannerProps) => {
   const toneClasses =
     variant === "success"
       ? "border-emerald-200 bg-emerald-50 text-emerald-800"
@@ -39,5 +39,5 @@ export function FeedbackBanner({
       )}
     </div>
   );
-}
+};
 

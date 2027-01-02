@@ -15,11 +15,11 @@ interface ContactSectionProps {
   readonly editable: boolean;
 }
 
-export function ContactSection({
+export const ContactSection = ({
   section,
   theme,
   editable,
-}: ContactSectionProps) {
+}: ContactSectionProps) => {
   const { content, settings } = section;
   const buttonTextColor = getContrastTextColor(theme.primaryColor);
 
@@ -58,4 +58,4 @@ export function ContactSection({
       </div>
     </section>
   );
-}
+};

@@ -9,12 +9,12 @@ interface PortfolioHeaderProps {
   readonly onSelectSection?: (sectionId: string) => void;
 }
 
-export function PortfolioHeader({
+export const PortfolioHeader = ({
   brandName,
   navLinks,
   editable,
   onSelectSection,
-}: PortfolioHeaderProps) {
+}: PortfolioHeaderProps) => {
   const handleLinkClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     section: WebsiteSection
@@ -57,4 +57,4 @@ export function PortfolioHeader({
       </div>
     </header>
   );
-}
+};

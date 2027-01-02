@@ -14,13 +14,13 @@ interface MediaLibraryGridProps {
   readonly onUploadClick: () => void;
 }
 
-export function MediaLibraryGrid({
+export const MediaLibraryGrid = ({
   assets,
   selectedImage,
   onSelect,
   onDelete,
   onUploadClick,
-}: MediaLibraryGridProps) {
+}: MediaLibraryGridProps) => {
   if (assets.length === 0) {
     return (
       <div className="flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-stone-200 px-6 py-14 text-center">
@@ -99,4 +99,4 @@ export function MediaLibraryGrid({
       })}
     </div>
   );
-}
+};

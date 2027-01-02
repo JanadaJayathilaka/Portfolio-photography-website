@@ -9,11 +9,11 @@ interface ResetConfirmModalProps {
   readonly onConfirm: () => void;
 }
 
-export function ResetConfirmModal({
+export const ResetConfirmModal = ({
   isOpen,
   onCancel,
   onConfirm,
-}: ResetConfirmModalProps) {
+}: ResetConfirmModalProps) => {
   return (
     <ModalShell
       isOpen={isOpen}
@@ -39,4 +39,4 @@ export function ResetConfirmModal({
       </div>
     </ModalShell>
   );
-}
+};

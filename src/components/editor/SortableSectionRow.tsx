@@ -15,14 +15,14 @@ interface SortableSectionRowProps {
   readonly onRemove: () => void;
 }
 
-export function SortableSectionRow({
+export const SortableSectionRow = ({
   section,
   isSelected,
   canDelete,
   onSelect,
   onToggleVisibility,
   onRemove,
-}: SortableSectionRowProps) {
+}: SortableSectionRowProps) => {
   const {
     attributes,
     listeners,
@@ -114,4 +114,4 @@ export function SortableSectionRow({
       </div>
     </div>
   );
-}
+};

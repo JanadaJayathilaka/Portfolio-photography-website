@@ -18,12 +18,12 @@ interface WebsiteRendererProps {
  * Uses CSS container queries (@container) so responsive layouts adapt naturally
  * to desktop, tablet, and mobile preview viewports.
  */
-export function WebsiteRenderer({
+export const WebsiteRenderer = ({
   website,
   editable = false,
   selectedSectionId = null,
   onSelectSection,
-}: WebsiteRendererProps) {
+}: WebsiteRendererProps) => {
   const themeStyle = buildThemeCssVariables(website.theme);
   const visibleSections = website.sections.filter((s) => s.visible);
   const navLinks = visibleSections.filter((s) => s.type !== "hero");
@@ -67,4 +67,4 @@ export function WebsiteRenderer({
       <PortfolioFooter brandName={brandName} />
     </div>
   );
-}
+};

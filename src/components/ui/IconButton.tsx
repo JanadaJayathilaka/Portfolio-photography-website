@@ -41,14 +41,14 @@ interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   readonly children: ReactNode;
 }
 
-export function IconButton({
+export const IconButton = ({
   variant = "ghost",
   size = "xs",
   type = "button",
   className = "",
   children,
   ...props
-}: IconButtonProps) {
+}: IconButtonProps) => {
   return (
     <button
       type={type}
@@ -58,5 +58,5 @@ export function IconButton({
       {children}
     </button>
   );
-}
+};
 

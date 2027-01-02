@@ -38,13 +38,13 @@ const VARIANT_CLASSES: Record<
   },
 };
 
-export function SelectablePill({
+export const SelectablePill = ({
   active,
   variant = "pill",
   className = "",
   children,
   ...props
-}: SelectablePillProps) {
+}: SelectablePillProps) => {
   const styles = VARIANT_CLASSES[variant];
   return (
     <button
@@ -56,5 +56,5 @@ export function SelectablePill({
       {children}
     </button>
   );
-}
+};
 

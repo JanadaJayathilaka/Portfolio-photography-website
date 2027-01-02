@@ -8,11 +8,11 @@ interface DashedAddButtonProps {
   readonly className?: string;
 }
 
-export function DashedAddButton({
+export const DashedAddButton = ({
   label,
   onClick,
   className = "",
-}: DashedAddButtonProps) {
+}: DashedAddButtonProps) => {
   return (
     <button
       type="button"
@@ -23,5 +23,5 @@ export function DashedAddButton({
       {label}
     </button>
   );
-}
+};
 

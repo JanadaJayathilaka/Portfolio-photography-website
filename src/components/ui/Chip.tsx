@@ -17,15 +17,15 @@ interface ChipProps {
   readonly children: ReactNode;
 }
 
-export function Chip({
+export const Chip = ({
   variant = "neutral",
   className = "",
   children,
-}: ChipProps) {
+}: ChipProps) => {
   return (
     <span className={`${VARIANT_CLASSES[variant]} ${className}`}>
       {children}
     </span>
   );
-}
+};
 

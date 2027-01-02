@@ -4,7 +4,7 @@ interface HeroCollageProps {
   readonly templates: readonly TemplateDefinition[];
 }
 
-export function HeroCollage({ templates }: HeroCollageProps) {
+export const HeroCollage = ({ templates }: HeroCollageProps) => {
   return (
     <div className="lg:col-span-6">
       <div className="grid grid-cols-12 gap-3 sm:gap-4">
@@ -37,5 +37,5 @@ export function HeroCollage({ templates }: HeroCollageProps) {
       </div>
     </div>
   );
-}
+};
 

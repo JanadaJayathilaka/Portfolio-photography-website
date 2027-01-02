@@ -8,7 +8,7 @@ interface TestimonialsSectionProps {
   readonly section: TestimonialsSectionModel;
 }
 
-export function TestimonialsSection({ section }: TestimonialsSectionProps) {
+export const TestimonialsSection = ({ section }: TestimonialsSectionProps) => {
   const { content, settings } = section;
 
   const gridClassName =
@@ -43,4 +43,4 @@ export function TestimonialsSection({ section }: TestimonialsSectionProps) {
       </div>
     </section>
   );
-}
+};

@@ -9,10 +9,10 @@ interface CuratedStockGridProps {
   readonly onSelect: (image: ImageRef) => void;
 }
 
-export function CuratedStockGrid({
+export const CuratedStockGrid = ({
   selectedImage,
   onSelect,
-}: CuratedStockGridProps) {
+}: CuratedStockGridProps) => {
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
       {CURATED_STOCK.map((item) => {
@@ -50,5 +50,5 @@ export function CuratedStockGrid({
       })}
     </div>
   );
-}
+};
 

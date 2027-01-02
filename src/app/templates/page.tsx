@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "Browse five original photography website templates: Elegant Wedding, Cinematic Portfolio, Minimal Studio, Luxury Editorial, and Warm Lifestyle.",
 };
 
-export default function TemplatesPage() {
+const TemplatesPage = () => {
   return (
     <div className="flex min-h-screen flex-col bg-stone-50">
       <SiteNavbar />
@@ -17,4 +17,6 @@ export default function TemplatesPage() {
       </main>
     </div>
   );
-}
+};
+
+export default TemplatesPage;

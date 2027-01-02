@@ -6,7 +6,7 @@ interface BrandLogoProps {
   readonly className?: string;
 }
 
-export function BrandLogo({ size = "md", className = "" }: BrandLogoProps) {
+export const BrandLogo = ({ size = "md", className = "" }: BrandLogoProps) => {
   const sizeClass = size === "sm" ? "h-6 w-6" : "h-8 w-8";
 
   return (
@@ -19,5 +19,5 @@ export function BrandLogo({ size = "md", className = "" }: BrandLogoProps) {
       className={`${sizeClass} shrink-0 rounded-lg object-contain ${className}`}
     />
   );
-}
+};
 

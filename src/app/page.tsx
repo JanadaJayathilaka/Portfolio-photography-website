@@ -7,7 +7,7 @@ import { FeaturesSection } from "@/components/landing/FeaturesSection";
 import { HowItWorksSection } from "@/components/landing/HowItWorksSection";
 import { LandingFooter } from "@/components/landing/LandingFooter";
 
-export default function LandingPage() {
+const LandingPage = () => {
   const templates = templateRegistry.getAll();
 
   return (
@@ -25,4 +25,6 @@ export default function LandingPage() {
       <LandingFooter />
     </div>
   );
-}
+};
+
+export default LandingPage;

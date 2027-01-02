@@ -8,7 +8,7 @@ interface InspectorModeTabsProps {
   readonly onChange: (mode: "section" | "theme") => void;
 }
 
-export function InspectorModeTabs({ mode, onChange }: InspectorModeTabsProps) {
+export const InspectorModeTabs = ({ mode, onChange }: InspectorModeTabsProps) => {
   return (
     <div className="grid grid-cols-2 gap-1 border-b border-stone-200 bg-white p-2.5">
       <SelectablePill
@@ -29,4 +29,4 @@ export function InspectorModeTabs({ mode, onChange }: InspectorModeTabsProps) {
       </SelectablePill>
     </div>
   );
-}
+};

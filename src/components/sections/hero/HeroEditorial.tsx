@@ -10,11 +10,11 @@ interface HeroEditorialProps {
   readonly editable: boolean;
 }
 
-export function HeroEditorial({
+export const HeroEditorial = ({
   content,
   buttonTextColor,
   editable,
-}: HeroEditorialProps) {
+}: HeroEditorialProps) => {
   return (
     <section className="px-6 py-10 @md:px-12 @lg:px-16 @lg:py-16">
       <div className="mx-auto max-w-6xl">
@@ -59,5 +59,5 @@ export function HeroEditorial({
       </div>
     </section>
   );
-}
+};
 

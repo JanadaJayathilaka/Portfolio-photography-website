@@ -12,13 +12,13 @@ interface ImagePickerTabsProps {
   readonly onUploadClick: () => void;
 }
 
-export function ImagePickerTabs({
+export const ImagePickerTabs = ({
   activeTab,
   assetCount,
   isUploading,
   onTabChange,
   onUploadClick,
-}: ImagePickerTabsProps) {
+}: ImagePickerTabsProps) => {
   const tabs: readonly { id: ImagePickerTab; label: string }[] = [
     { id: "library", label: `My Uploads (${assetCount})` },
     { id: "curated", label: "Curated Stock" },
@@ -52,4 +52,4 @@ export function ImagePickerTabs({
       </Button>
     </div>
   );
-}
+};

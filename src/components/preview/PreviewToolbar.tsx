@@ -13,13 +13,13 @@ interface PreviewToolbarProps {
   readonly onToggleVisible: (visible: boolean) => void;
 }
 
-export function PreviewToolbar({
+export const PreviewToolbar = ({
   projectId,
   device,
   visible,
   onDeviceChange,
   onToggleVisible,
-}: PreviewToolbarProps) {
+}: PreviewToolbarProps) => {
   if (!visible) {
     return (
       <Button
@@ -59,4 +59,4 @@ export function PreviewToolbar({
       </IconButton>
     </div>
   );
-}
+};

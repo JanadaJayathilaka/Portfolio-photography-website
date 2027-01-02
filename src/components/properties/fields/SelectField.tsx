@@ -12,12 +12,12 @@ interface SelectFieldProps<T extends string> {
   readonly onChange: (value: T) => void;
 }
 
-export function SelectField<T extends string>({
+export const SelectField = <T extends string>({
   label,
   value,
   options,
   onChange,
-}: SelectFieldProps<T>) {
+}: SelectFieldProps<T>) => {
   return (
     <label className="block space-y-1">
       <span className="text-xs font-medium text-stone-700">{label}</span>
@@ -34,5 +34,5 @@ export function SelectField<T extends string>({
       </select>
     </label>
   );
-}
+};
 

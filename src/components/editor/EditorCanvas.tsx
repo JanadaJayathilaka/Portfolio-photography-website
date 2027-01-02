@@ -15,7 +15,7 @@ function getCanvasMaxWidth(device: DeviceViewport): string {
   }
 }
 
-export function EditorCanvas() {
+export const EditorCanvas = () => {
   const website = useEditorStore((s) => s.website);
   const device = useEditorStore((s) => s.device);
   const selectedSectionId = useEditorStore((s) => s.selectedSectionId);
@@ -62,4 +62,4 @@ export function EditorCanvas() {
       </div>
     </div>
   );
-}
+};

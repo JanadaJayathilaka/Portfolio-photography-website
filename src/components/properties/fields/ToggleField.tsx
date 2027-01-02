@@ -6,7 +6,7 @@ interface ToggleFieldProps {
   readonly onChange: (checked: boolean) => void;
 }
 
-export function ToggleField({ label, checked, onChange }: ToggleFieldProps) {
+export const ToggleField = ({ label, checked, onChange }: ToggleFieldProps) => {
   return (
     <label className="flex cursor-pointer items-center justify-between gap-3 py-0.5">
       <span className="text-xs font-medium text-stone-700">{label}</span>
@@ -27,5 +27,5 @@ export function ToggleField({ label, checked, onChange }: ToggleFieldProps) {
       </button>
     </label>
   );
-}
+};
 

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { BrandLogo, ButtonLink, NavAnchorLink } from "@/components/ui";
 
-export function SiteNavbar() {
+export const SiteNavbar = () => {
   return (
     <header className="sticky top-0 z-30 border-b border-stone-200/80 bg-stone-50/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-10">
@@ -53,4 +53,4 @@ export function SiteNavbar() {
     </div>
     </header >
   );
-}
+};

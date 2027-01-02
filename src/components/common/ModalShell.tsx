@@ -11,14 +11,14 @@ interface ModalShellProps {
   readonly children: ReactNode;
 }
 
-export function ModalShell({
+export const ModalShell = ({
   isOpen,
   onClose,
   ariaLabel,
   panelClassName = "w-full max-w-md rounded-xl bg-white p-6 shadow-xl",
   backdropClassName = "bg-black/50 p-4",
   children,
-}: ModalShellProps) {
+}: ModalShellProps) => {
   if (!isOpen) return null;
 
   return (
@@ -34,5 +34,5 @@ export function ModalShell({
       </div>
     </div>
   );
-}
+};
 

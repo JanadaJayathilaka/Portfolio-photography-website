@@ -6,11 +6,11 @@ interface FeatureCardProps {
   readonly description: string;
 }
 
-export function FeatureCard({
+export const FeatureCard = ({
   icon: Icon,
   title,
   description,
-}: FeatureCardProps) {
+}: FeatureCardProps) => {
   return (
     <div className="rounded-2xl border border-stone-200/80 bg-stone-50/70 p-6">
       <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-stone-900 text-white">
@@ -22,5 +22,5 @@ export function FeatureCard({
       </p>
     </div>
   );
-}
+};
 

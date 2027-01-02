@@ -8,7 +8,7 @@ interface AboutSectionProps {
   readonly section: AboutSectionModel;
 }
 
-export function AboutSection({ section }: AboutSectionProps) {
+export const AboutSection = ({ section }: AboutSectionProps) => {
   const { content, settings } = section;
 
   if (settings.variant === "centered") {
@@ -21,4 +21,4 @@ export function AboutSection({ section }: AboutSectionProps) {
   }
 
   return <AboutSplit content={content} settings={settings} />;
-}
+};

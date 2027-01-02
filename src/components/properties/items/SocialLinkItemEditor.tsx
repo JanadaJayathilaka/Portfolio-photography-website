@@ -10,11 +10,11 @@ interface SocialLinkItemEditorProps {
   readonly onRemove: () => void;
 }
 
-export function SocialLinkItemEditor({
+export const SocialLinkItemEditor = ({
   link,
   onUpdate,
   onRemove,
-}: SocialLinkItemEditorProps) {
+}: SocialLinkItemEditorProps) => {
   return (
     <div className="space-y-2 rounded-lg border border-stone-200 bg-stone-50/70 p-2.5">
       <div className="flex items-center justify-between gap-2">
@@ -43,5 +43,5 @@ export function SocialLinkItemEditor({
       />
     </div>
   );
-}
+};
 

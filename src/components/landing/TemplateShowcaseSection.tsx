@@ -8,9 +8,9 @@ interface TemplateShowcaseSectionProps {
   readonly templates: readonly TemplateDefinition[];
 }
 
-export function TemplateShowcaseSection({
+export const TemplateShowcaseSection = ({
   templates,
-}: TemplateShowcaseSectionProps) {
+}: TemplateShowcaseSectionProps) => {
   return (
     <section className="px-6 py-20 lg:px-10">
       <div className="mx-auto max-w-7xl">
@@ -38,4 +38,4 @@ export function TemplateShowcaseSection({
       </div>
     </section>
   );
-}
+};

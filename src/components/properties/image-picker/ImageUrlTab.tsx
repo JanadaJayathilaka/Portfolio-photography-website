@@ -9,11 +9,11 @@ interface ImageUrlTabProps {
   readonly onPreview: () => void;
 }
 
-export function ImageUrlTab({
+export const ImageUrlTab = ({
   urlInput,
   onUrlChange,
   onPreview,
-}: ImageUrlTabProps) {
+}: ImageUrlTabProps) => {
   return (
     <div className="space-y-4">
       <label className="block space-y-1.5">
@@ -47,4 +47,4 @@ export function ImageUrlTab({
       </p>
     </div>
   );
-}
+};

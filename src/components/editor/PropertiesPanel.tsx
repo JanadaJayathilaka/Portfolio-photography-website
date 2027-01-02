@@ -34,7 +34,7 @@ function renderSectionInspector(section: WebsiteSection) {
   }
 }
 
-export function PropertiesPanel() {
+export const PropertiesPanel = () => {
   const website = useEditorStore((s) => s.website);
   const selectedSectionId = useEditorStore((s) => s.selectedSectionId);
   const inspectorMode = useEditorStore((s) => s.inspectorMode);
@@ -97,4 +97,4 @@ export function PropertiesPanel() {
       </div>
     </aside>
   );
-}
+};

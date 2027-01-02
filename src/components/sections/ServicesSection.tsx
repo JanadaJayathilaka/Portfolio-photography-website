@@ -9,7 +9,7 @@ interface ServicesSectionProps {
   readonly section: ServicesSectionModel;
 }
 
-export function ServicesSection({ section }: ServicesSectionProps) {
+export const ServicesSection = ({ section }: ServicesSectionProps) => {
   const { content, settings } = section;
 
   return (
@@ -48,4 +48,4 @@ export function ServicesSection({ section }: ServicesSectionProps) {
       </div>
     </section>
   );
-}
+};

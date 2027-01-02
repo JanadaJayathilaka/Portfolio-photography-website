@@ -13,7 +13,7 @@ interface HeroSectionProps {
   readonly editable: boolean;
 }
 
-export function HeroSection({ section, theme, editable }: HeroSectionProps) {
+export const HeroSection = ({ section, theme, editable }: HeroSectionProps) => {
   const { content, settings } = section;
   const buttonTextColor = getContrastTextColor(theme.primaryColor);
 
@@ -48,4 +48,4 @@ export function HeroSection({ section, theme, editable }: HeroSectionProps) {
         />
       );
   }
-}
+};

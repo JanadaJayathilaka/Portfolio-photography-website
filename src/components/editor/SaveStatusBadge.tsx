@@ -7,10 +7,10 @@ interface SaveStatusBadgeProps {
   readonly errorMessage: string | null;
 }
 
-export function SaveStatusBadge({
+export const SaveStatusBadge = ({
   status,
   errorMessage,
-}: SaveStatusBadgeProps) {
+}: SaveStatusBadgeProps) => {
   return (
     <div className="hidden items-center gap-1.5 text-xs md:flex">
       {status === "saving" && (
@@ -36,5 +36,5 @@ export function SaveStatusBadge({
       )}
     </div>
   );
-}
+};
 

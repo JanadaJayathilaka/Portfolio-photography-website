@@ -9,7 +9,7 @@ interface AboutCenteredProps {
   readonly showSignature: boolean;
 }
 
-export function AboutCentered({ content, showSignature }: AboutCenteredProps) {
+export const AboutCentered = ({ content, showSignature }: AboutCenteredProps) => {
   return (
     <section id="about" className="px-6 py-16 @md:px-12 @lg:px-16 @lg:py-24">
       <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center">
@@ -38,5 +38,5 @@ export function AboutCentered({ content, showSignature }: AboutCenteredProps) {
       </div>
     </section>
   );
-}
+};
 

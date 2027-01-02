@@ -22,7 +22,7 @@ const SERVICE_VARIANTS: readonly { value: ServicesVariant; label: string }[] = [
   { value: "editorial", label: "Studio Grid" },
 ];
 
-export function ServicesProperties({ section }: ServicesPropertiesProps) {
+export const ServicesProperties = ({ section }: ServicesPropertiesProps) => {
   const updateSectionContent = useEditorStore((s) => s.updateSectionContent);
   const updateSectionSettings = useEditorStore((s) => s.updateSectionSettings);
 
@@ -131,4 +131,4 @@ export function ServicesProperties({ section }: ServicesPropertiesProps) {
       </FieldGroup>
     </div>
   );
-}
+};

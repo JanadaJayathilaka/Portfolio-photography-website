@@ -19,7 +19,7 @@ const DEVICES: readonly {
   { id: "mobile", label: "Mobile", icon: Smartphone },
 ];
 
-export function DeviceSwitcher({ value, onChange }: DeviceSwitcherProps) {
+export const DeviceSwitcher = ({ value, onChange }: DeviceSwitcherProps) => {
   return (
     <div
       className="inline-flex items-center rounded-lg border border-stone-200 bg-stone-100 p-0.5"
@@ -43,4 +43,4 @@ export function DeviceSwitcher({ value, onChange }: DeviceSwitcherProps) {
       })}
     </div>
   );
-}
+};

@@ -6,7 +6,7 @@ interface ServiceListItemProps {
   readonly showPrices: boolean;
 }
 
-export function ServiceListItem({ item, showPrices }: ServiceListItemProps) {
+export const ServiceListItem = ({ item, showPrices }: ServiceListItemProps) => {
   return (
     <div className="grid grid-cols-1 gap-4 py-8 @md:grid-cols-12 @md:items-baseline">
       <div className="@md:col-span-4">
@@ -40,5 +40,5 @@ export function ServiceListItem({ item, showPrices }: ServiceListItemProps) {
       </div>
     </div>
   );
-}
+};
 

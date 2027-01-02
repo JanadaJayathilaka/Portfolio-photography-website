@@ -6,11 +6,11 @@ interface EyebrowProps {
   readonly className?: string;
 }
 
-export function Eyebrow({
+export const Eyebrow = ({
   children,
   themed = false,
   className = "",
-}: EyebrowProps) {
+}: EyebrowProps) => {
   return (
     <p
       className={`text-[11px] font-semibold uppercase ${
@@ -23,5 +23,5 @@ export function Eyebrow({
       {children}
     </p>
   );
-}
+};
 

@@ -16,7 +16,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   readonly children: ReactNode;
 }
 
-export function Button({
+export const Button = ({
   variant = "primary",
   size = "sm",
   radius = "md",
@@ -25,7 +25,7 @@ export function Button({
   className = "",
   children,
   ...props
-}: ButtonProps) {
+}: ButtonProps) => {
   return (
     <button
       type={type}
@@ -41,5 +41,5 @@ export function Button({
       {children}
     </button>
   );
-}
+};
 

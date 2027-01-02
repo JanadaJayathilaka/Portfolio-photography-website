@@ -48,7 +48,7 @@ const FEATURES = [
   },
 ] as const;
 
-export function FeaturesSection() {
+export const FeaturesSection = () => {
   return (
     <section
       id="features"
@@ -75,4 +75,4 @@ export function FeaturesSection() {
       </div>
     </section>
   );
-}
+};

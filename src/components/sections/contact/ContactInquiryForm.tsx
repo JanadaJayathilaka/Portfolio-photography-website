@@ -9,11 +9,11 @@ interface ContactInquiryFormProps {
   readonly isCentered: boolean;
 }
 
-export function ContactInquiryForm({
+export const ContactInquiryForm = ({
   editable,
   buttonTextColor,
   isCentered,
-}: ContactInquiryFormProps) {
+}: ContactInquiryFormProps) => {
   const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -93,5 +93,5 @@ export function ContactInquiryForm({
       )}
     </div>
   );
-}
+};
 

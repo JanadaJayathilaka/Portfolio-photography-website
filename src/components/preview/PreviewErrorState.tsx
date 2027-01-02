@@ -5,7 +5,7 @@ interface PreviewErrorStateProps {
   readonly message: string;
 }
 
-export function PreviewErrorState({ message }: PreviewErrorStateProps) {
+export const PreviewErrorState = ({ message }: PreviewErrorStateProps) => {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-stone-50 p-6 text-center">
       <div className="max-w-md rounded-2xl border border-stone-200 bg-white p-8 shadow-sm">
@@ -31,4 +31,4 @@ export function PreviewErrorState({ message }: PreviewErrorStateProps) {
       </div>
     </div>
   );
-}
+};

@@ -12,11 +12,11 @@ interface ServiceItemEditorProps {
   readonly onRemove: () => void;
 }
 
-export function ServiceItemEditor({
+export const ServiceItemEditor = ({
   item,
   onUpdate,
   onRemove,
-}: ServiceItemEditorProps) {
+}: ServiceItemEditorProps) => {
   return (
     <div className="space-y-2.5 rounded-lg border border-stone-200 bg-stone-50/70 p-3">
       <div className="flex items-center justify-between">
@@ -68,5 +68,5 @@ export function ServiceItemEditor({
       />
     </div>
   );
-}
+};
 

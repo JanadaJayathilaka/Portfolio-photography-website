@@ -11,11 +11,11 @@ interface HeroSplitProps {
   readonly editable: boolean;
 }
 
-export function HeroSplit({
+export const HeroSplit = ({
   content,
   buttonTextColor,
   editable,
-}: HeroSplitProps) {
+}: HeroSplitProps) => {
   return (
     <section className="px-6 py-12 @md:px-12 @lg:px-16 @lg:py-20">
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 @lg:grid-cols-12 @lg:gap-14">
@@ -49,5 +49,5 @@ export function HeroSplit({
       </div>
     </section>
   );
-}
+};
 

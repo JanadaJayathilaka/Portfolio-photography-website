@@ -13,11 +13,11 @@ interface ImageFieldControlProps {
   readonly onChange: (image: ImageRef | null) => void;
 }
 
-export function ImageFieldControl({
+export const ImageFieldControl = ({
   label,
   value,
   onChange,
-}: ImageFieldControlProps) {
+}: ImageFieldControlProps) => {
   const [isPickerOpen, setIsPickerOpen] = useState(false);
 
   return (
@@ -60,4 +60,4 @@ export function ImageFieldControl({
       />
     </div>
   );
-}
+};

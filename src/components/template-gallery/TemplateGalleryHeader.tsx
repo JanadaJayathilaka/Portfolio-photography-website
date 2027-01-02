@@ -1,7 +1,7 @@
 import { Sparkles } from "lucide-react";
 import { Eyebrow } from "@/components/ui";
 
-export function TemplateGalleryHeader() {
+export const TemplateGalleryHeader = () => {
   return (
     <div className="border-b border-stone-200 pb-8">
       <div className="max-w-2xl space-y-3">
@@ -20,4 +20,4 @@ export function TemplateGalleryHeader() {
       </div>
     </div>
   );
-}
+};

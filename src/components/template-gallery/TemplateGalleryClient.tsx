@@ -12,7 +12,7 @@ import { CategoryFilterBar, type CategoryFilter } from "./CategoryFilterBar";
 import { TemplateCard } from "./TemplateCard";
 import { TemplatePreviewModal } from "./TemplatePreviewModal";
 
-export function TemplateGalleryClient() {
+export const TemplateGalleryClient = () => {
   const router = useRouter();
   const templates = templateRegistry.getAll();
 
@@ -86,4 +86,4 @@ export function TemplateGalleryClient() {
       )}
     </div>
   );
-}
+};

@@ -10,7 +10,7 @@ import { SaveStatusBadge } from "./SaveStatusBadge";
 import { HistoryControls } from "./HistoryControls";
 import { ResetConfirmModal } from "./ResetConfirmModal";
 
-export function EditorHeader() {
+export const EditorHeader = () => {
   const website = useEditorStore((s) => s.website);
   const device = useEditorStore((s) => s.device);
   const saveStatus = useEditorStore((s) => s.saveStatus);
@@ -110,4 +110,4 @@ export function EditorHeader() {
       />
     </>
   );
-}
+};

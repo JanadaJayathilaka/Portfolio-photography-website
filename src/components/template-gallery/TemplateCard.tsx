@@ -11,11 +11,11 @@ interface TemplateCardProps {
   readonly onSelect: (template: TemplateDefinition) => void;
 }
 
-export function TemplateCard({
+export const TemplateCard = ({
   template,
   onPreview,
   onSelect,
-}: TemplateCardProps) {
+}: TemplateCardProps) => {
   const paletteColors = [
     template.theme.backgroundColor,
     template.theme.surfaceColor,
@@ -86,4 +86,4 @@ export function TemplateCard({
       </div>
     </article>
   );
-}
+};

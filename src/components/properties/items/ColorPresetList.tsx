@@ -80,7 +80,7 @@ interface ColorPresetListProps {
   readonly onApply: (colors: ThemeColors) => void;
 }
 
-export function ColorPresetList({ onApply }: ColorPresetListProps) {
+export const ColorPresetList = ({ onApply }: ColorPresetListProps) => {
   return (
     <div className="grid grid-cols-1 gap-2">
       {COLOR_PRESETS.map((preset) => (
@@ -105,5 +105,5 @@ export function ColorPresetList({ onApply }: ColorPresetListProps) {
       ))}
     </div>
   );
-}
+};
 

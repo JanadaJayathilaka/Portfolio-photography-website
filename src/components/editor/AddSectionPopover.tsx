@@ -19,7 +19,7 @@ interface AddSectionPopoverProps {
   readonly onAdd: (type: SectionType) => void;
 }
 
-export function AddSectionPopover({ onAdd }: AddSectionPopoverProps) {
+export const AddSectionPopover = ({ onAdd }: AddSectionPopoverProps) => {
   return (
     <div className="mb-3 space-y-1 rounded-lg border border-stone-200 bg-white p-2 shadow-sm">
       <p className="px-1.5 pb-1 text-[10px] font-semibold tracking-wider text-stone-400 uppercase">
@@ -40,5 +40,5 @@ export function AddSectionPopover({ onAdd }: AddSectionPopoverProps) {
       ))}
     </div>
   );
-}
+};
 

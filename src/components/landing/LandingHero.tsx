@@ -7,7 +7,7 @@ interface LandingHeroProps {
   readonly templates: readonly TemplateDefinition[];
 }
 
-export function LandingHero({ templates }: LandingHeroProps) {
+export const LandingHero = ({ templates }: LandingHeroProps) => {
   return (
     <section className="relative overflow-hidden px-6 pt-16 pb-20 lg:px-10 lg:pt-24 lg:pb-28">
       <div className="mx-auto max-w-7xl">
@@ -32,7 +32,7 @@ export function LandingHero({ templates }: LandingHeroProps) {
                 radius="full"
                 className="shadow-md"
               >
-                Browse Five Templates
+                Browse Templates
                 <ArrowRight className="h-4 w-4" />
               </ButtonLink>
               <ButtonLink
@@ -52,4 +52,4 @@ export function LandingHero({ templates }: LandingHeroProps) {
       </div>
     </section>
   );
-}
+};

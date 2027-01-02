@@ -9,7 +9,7 @@ interface HeroMinimalProps {
   readonly editable: boolean;
 }
 
-export function HeroMinimal({ content, editable }: HeroMinimalProps) {
+export const HeroMinimal = ({ content, editable }: HeroMinimalProps) => {
   return (
     <section className="px-6 pt-12 pb-16 @md:px-12 @lg:px-16 @lg:pt-16 @lg:pb-24">
       <div className="mx-auto max-w-6xl space-y-10">
@@ -44,5 +44,5 @@ export function HeroMinimal({ content, editable }: HeroMinimalProps) {
       </div>
     </section>
   );
-}
+};
 

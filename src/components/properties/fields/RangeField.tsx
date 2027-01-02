@@ -10,7 +10,7 @@ interface RangeFieldProps {
   readonly onChange: (value: number) => void;
 }
 
-export function RangeField({
+export const RangeField = ({
   label,
   value,
   min,
@@ -18,7 +18,7 @@ export function RangeField({
   step,
   formatValue,
   onChange,
-}: RangeFieldProps) {
+}: RangeFieldProps) => {
   return (
     <label className="block space-y-1.5">
       <div className="flex items-center justify-between">
@@ -38,5 +38,5 @@ export function RangeField({
       />
     </label>
   );
-}
+};
 

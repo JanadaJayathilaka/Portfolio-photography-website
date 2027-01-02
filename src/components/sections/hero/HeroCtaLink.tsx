@@ -11,14 +11,14 @@ interface HeroCtaLinkProps {
   readonly className?: string;
 }
 
-export function HeroCtaLink({
+export const HeroCtaLink = ({
   text,
   href,
   editable,
   textColor,
   variant = "solid",
   className = "",
-}: HeroCtaLinkProps) {
+}: HeroCtaLinkProps) => {
   if (!text) return null;
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -52,5 +52,5 @@ export function HeroCtaLink({
       <ArrowRight className="h-3.5 w-3.5" />
     </a>
   );
-}
+};
 

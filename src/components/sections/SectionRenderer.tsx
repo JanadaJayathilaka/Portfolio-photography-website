@@ -21,13 +21,13 @@ interface SectionRendererProps {
  * Handles keyboard-accessible section selection in edit mode and graceful fallback
  * for any unknown section types.
  */
-export function SectionRenderer({
+export const SectionRenderer = ({
   section,
   theme,
   editable,
   isSelected = false,
   onSelect,
-}: SectionRendererProps) {
+}: SectionRendererProps) => {
   const renderContent = () => {
     switch (section.type) {
       case "hero":
@@ -96,4 +96,4 @@ export function SectionRenderer({
       <div className="pointer-events-none select-none">{renderContent()}</div>
     </div>
   );
-}
+};

@@ -22,7 +22,7 @@ const CONTACT_VARIANTS: readonly { value: ContactVariant; label: string }[] = [
   { value: "minimal", label: "Minimal Direct Contact" },
 ];
 
-export function ContactProperties({ section }: ContactPropertiesProps) {
+export const ContactProperties = ({ section }: ContactPropertiesProps) => {
   const updateSectionContent = useEditorStore((s) => s.updateSectionContent);
   const updateSectionSettings = useEditorStore((s) => s.updateSectionSettings);
 
@@ -189,4 +189,4 @@ export function ContactProperties({ section }: ContactPropertiesProps) {
       </FieldGroup>
     </div>
   );
-}
+};

@@ -8,13 +8,13 @@ interface TextAreaFieldProps {
   readonly placeholder?: string;
 }
 
-export function TextAreaField({
+export const TextAreaField = ({
   label,
   value,
   onChange,
   rows = 3,
   placeholder,
-}: TextAreaFieldProps) {
+}: TextAreaFieldProps) => {
   return (
     <label className="block space-y-1">
       <span className="text-xs font-medium text-stone-700">{label}</span>
@@ -27,5 +27,5 @@ export function TextAreaField({
       />
     </label>
   );
-}
+};
 

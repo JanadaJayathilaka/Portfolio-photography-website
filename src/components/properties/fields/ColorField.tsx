@@ -6,7 +6,7 @@ interface ColorFieldProps {
   readonly onChange: (value: string) => void;
 }
 
-export function ColorField({ label, value, onChange }: ColorFieldProps) {
+export const ColorField = ({ label, value, onChange }: ColorFieldProps) => {
   return (
     <div className="flex items-center justify-between gap-3">
       <span className="text-xs font-medium text-stone-700">{label}</span>
@@ -32,5 +32,5 @@ export function ColorField({ label, value, onChange }: ColorFieldProps) {
       </div>
     </div>
   );
-}
+};
 

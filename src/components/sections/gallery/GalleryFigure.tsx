@@ -15,7 +15,7 @@ interface GalleryFigureProps {
   readonly figcaptionClassName?: string;
 }
 
-export function GalleryFigure({
+export const GalleryFigure = ({
   item,
   aspectClass,
   showCaptions,
@@ -25,7 +25,7 @@ export function GalleryFigure({
   captionClassName = "text-sm font-medium",
   categoryClassName = "website-muted text-[10px] tracking-[0.18em] uppercase",
   figcaptionClassName = "mt-3 flex items-baseline justify-between gap-2",
-}: GalleryFigureProps) {
+}: GalleryFigureProps) => {
   return (
     <figure className={className} onClick={() => onSelect(item)}>
       <div
@@ -48,5 +48,5 @@ export function GalleryFigure({
       )}
     </figure>
   );
-}
+};
 

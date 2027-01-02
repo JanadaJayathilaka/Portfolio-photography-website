@@ -10,7 +10,7 @@ interface ProjectCardProps {
   readonly onDelete: (id: string) => void;
 }
 
-export function ProjectCard({ project, onDelete }: ProjectCardProps) {
+export const ProjectCard = ({ project, onDelete }: ProjectCardProps) => {
   return (
     <div className="group flex flex-col justify-between overflow-hidden rounded-xl border border-stone-200 bg-stone-50/70 transition hover:border-stone-400">
       <div className="flex items-center gap-4 p-4">
@@ -67,4 +67,4 @@ export function ProjectCard({ project, onDelete }: ProjectCardProps) {
       </div>
     </div>
   );
-}
+};

@@ -39,7 +39,7 @@ function getServerSnapshot(): StorageResult<Website> | null {
   return null;
 }
 
-export function PreviewClient({ projectId }: PreviewClientProps) {
+export const PreviewClient = ({ projectId }: PreviewClientProps) => {
   const projectResult = useSyncExternalStore(
     subscribeNoop,
     () => readCachedProject(projectId),
@@ -91,4 +91,4 @@ export function PreviewClient({ projectId }: PreviewClientProps) {
       />
     </div>
   );
-}
+};

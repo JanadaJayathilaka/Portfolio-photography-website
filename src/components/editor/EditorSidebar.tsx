@@ -24,7 +24,7 @@ import { AddSectionPopover } from "./AddSectionPopover";
 import { SortableSectionRow } from "./SortableSectionRow";
 import { LocalStorageNotice } from "./LocalStorageNotice";
 
-export function EditorSidebar() {
+export const EditorSidebar = () => {
   const website = useEditorStore((s) => s.website);
   const selectedSectionId = useEditorStore((s) => s.selectedSectionId);
   const inspectorMode = useEditorStore((s) => s.inspectorMode);
@@ -121,4 +121,4 @@ export function EditorSidebar() {
       <LocalStorageNotice />
     </aside>
   );
-}
+};

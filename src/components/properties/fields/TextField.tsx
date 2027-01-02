@@ -8,13 +8,13 @@ interface TextFieldProps {
   readonly type?: "text" | "email" | "url";
 }
 
-export function TextField({
+export const TextField = ({
   label,
   value,
   onChange,
   placeholder,
   type = "text",
-}: TextFieldProps) {
+}: TextFieldProps) => {
   return (
     <label className="block space-y-1">
       <span className="text-xs font-medium text-stone-700">{label}</span>
@@ -27,5 +27,5 @@ export function TextField({
       />
     </label>
   );
-}
+};
 

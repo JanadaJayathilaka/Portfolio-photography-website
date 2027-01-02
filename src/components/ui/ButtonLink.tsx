@@ -20,7 +20,7 @@ interface ButtonLinkProps
   readonly children: ReactNode;
 }
 
-export function ButtonLink({
+export const ButtonLink = ({
   href,
   variant = "primary",
   size = "sm",
@@ -31,7 +31,7 @@ export function ButtonLink({
   onClick,
   children,
   ...props
-}: ButtonLinkProps) {
+}: ButtonLinkProps) => {
   const classes = getButtonClasses({
     variant,
     size,
@@ -71,4 +71,4 @@ export function ButtonLink({
       {children}
     </Link>
   );
-}
+};

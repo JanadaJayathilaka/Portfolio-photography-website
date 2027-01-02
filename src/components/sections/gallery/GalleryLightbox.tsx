@@ -10,7 +10,7 @@ interface GalleryLightboxProps {
   readonly onClose: () => void;
 }
 
-export function GalleryLightbox({ item, onClose }: GalleryLightboxProps) {
+export const GalleryLightbox = ({ item, onClose }: GalleryLightboxProps) => {
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-6 backdrop-blur-sm"
@@ -51,5 +51,5 @@ export function GalleryLightbox({ item, onClose }: GalleryLightboxProps) {
       </div>
     </div>
   );
-}
+};
 

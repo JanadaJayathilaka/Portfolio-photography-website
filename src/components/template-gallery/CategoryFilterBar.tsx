@@ -19,7 +19,7 @@ interface CategoryFilterBarProps {
   readonly onChange: (category: CategoryFilter) => void;
 }
 
-export function CategoryFilterBar({ value, onChange }: CategoryFilterBarProps) {
+export const CategoryFilterBar = ({ value, onChange }: CategoryFilterBarProps) => {
   return (
     <div className="mt-8 flex flex-wrap gap-2">
       {CATEGORIES.map((cat) => (
@@ -34,4 +34,4 @@ export function CategoryFilterBar({ value, onChange }: CategoryFilterBarProps) {
       ))}
     </div>
   );
-}
+};

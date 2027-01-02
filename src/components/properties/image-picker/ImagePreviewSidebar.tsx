@@ -13,12 +13,12 @@ interface ImagePreviewSidebarProps {
   readonly onApply: () => void;
 }
 
-export function ImagePreviewSidebar({
+export const ImagePreviewSidebar = ({
   draft,
   onUpdateDraft,
   onClose,
   onApply,
-}: ImagePreviewSidebarProps) {
+}: ImagePreviewSidebarProps) => {
   return (
     <div className="flex flex-col justify-between border-t border-stone-200 bg-stone-50 p-5 md:col-span-4 md:border-t-0 md:border-l">
       <div className="space-y-4">
@@ -94,4 +94,4 @@ export function ImagePreviewSidebar({
       </div>
     </div>
   );
-}
+};

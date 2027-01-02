@@ -11,12 +11,12 @@ interface NavAnchorLinkProps {
   readonly children: ReactNode;
 }
 
-export function NavAnchorLink({
+export const NavAnchorLink = ({
   pathname = "/",
   sectionId,
   className = "",
   children,
-}: NavAnchorLinkProps) {
+}: NavAnchorLinkProps) => {
   const currentPathname = usePathname();
   const href = sectionId
     ? `${pathname === "/" ? "" : pathname}/#${sectionId}`
@@ -45,4 +45,4 @@ export function NavAnchorLink({
       {children}
     </Link>
   );
-}
+};

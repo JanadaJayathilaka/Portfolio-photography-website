@@ -14,11 +14,11 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+const RootLayout = ({
   children,
 }: Readonly<{
   children: React.ReactNode;
-}>) {
+}>) => {
   return (
     <html lang="en" className={`${GOOGLE_FONT_VARIABLES} h-full antialiased`}>
       <body className="min-h-full bg-stone-50 text-stone-900 font-sans selection:bg-stone-900 selection:text-white">
@@ -26,4 +26,6 @@ export default function RootLayout({
       </body>
     </html>
   );
-}
+};
+
+export default RootLayout;

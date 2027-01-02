@@ -4,11 +4,11 @@ interface WorkflowStepCardProps {
   readonly description: string;
 }
 
-export function WorkflowStepCard({
+export const WorkflowStepCard = ({
   step,
   title,
   description,
-}: WorkflowStepCardProps) {
+}: WorkflowStepCardProps) => {
   return (
     <div className="rounded-2xl border border-stone-200 bg-white p-6">
       <span className="font-sans text-3xl font-semibold tracking-tight text-stone-300">
@@ -20,5 +20,5 @@ export function WorkflowStepCard({
       </p>
     </div>
   );
-}
+};
 

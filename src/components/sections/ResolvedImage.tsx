@@ -15,11 +15,11 @@ interface ResolvedImageProps {
  * Resolves either an external URL or an IndexedDB media asset ID.
  * Properly creates and revokes temporary object URLs to prevent memory leaks.
  */
-export function ResolvedImage({
+export const ResolvedImage = ({
   image,
   className = "h-full w-full object-cover",
   fallbackLabel = "No image selected",
-}: ResolvedImageProps) {
+}: ResolvedImageProps) => {
   const [mediaEntry, setMediaEntry] = useState<{
     readonly id: string;
     readonly url: string | null;
@@ -96,4 +96,4 @@ export function ResolvedImage({
       onError={() => setBrokenUrl(resolvedUrl)}
     />
   );
-}
+};

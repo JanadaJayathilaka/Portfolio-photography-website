@@ -11,12 +11,12 @@ interface HeroCoverProps {
   readonly editable: boolean;
 }
 
-export function HeroCover({
+export const HeroCover = ({
   content,
   settings,
   buttonTextColor,
   editable,
-}: HeroCoverProps) {
+}: HeroCoverProps) => {
   const isCinematic = settings.variant === "cinematic";
   const minHeightClass = settings.fullHeight
     ? "min-h-[540px] @md:min-h-[640px] @lg:min-h-[760px]"
@@ -75,5 +75,5 @@ export function HeroCover({
       </div>
     </section>
   );
-}
+};
 

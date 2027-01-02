@@ -40,7 +40,7 @@ function getAspectClass(
   }
 }
 
-export function GallerySection({ section, editable }: GallerySectionProps) {
+export const GallerySection = ({ section, editable }: GallerySectionProps) => {
   const { content, settings } = section;
   const [lightboxItem, setLightboxItem] = useState<GalleryItem | null>(null);
 
@@ -148,4 +148,4 @@ export function GallerySection({ section, editable }: GallerySectionProps) {
       )}
     </section>
   );
-}
+};

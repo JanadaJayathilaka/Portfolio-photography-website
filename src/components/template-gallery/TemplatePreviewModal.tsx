@@ -15,14 +15,14 @@ interface TemplatePreviewModalProps {
   readonly onClose: () => void;
 }
 
-export function TemplatePreviewModal({
+export const TemplatePreviewModal = ({
   template,
   website,
   device,
   onDeviceChange,
   onSelect,
   onClose,
-}: TemplatePreviewModalProps) {
+}: TemplatePreviewModalProps) => {
   const frameWidthClass =
     device === "desktop"
       ? "max-w-[1360px]"
@@ -80,4 +80,4 @@ export function TemplatePreviewModal({
       </div>
     </div>
   );
-}
+};

@@ -1,6 +1,6 @@
 import { Info } from "lucide-react";
 
-export function LocalStorageNotice() {
+export const LocalStorageNotice = () => {
   return (
     <div className="border-t border-stone-200 bg-white p-3">
       <div className="flex items-start gap-2 rounded-lg bg-stone-50 p-2.5 text-[11px] leading-relaxed text-stone-500">
@@ -9,4 +9,4 @@ export function LocalStorageNotice() {
       </div>
     </div>
   );
-}
+};

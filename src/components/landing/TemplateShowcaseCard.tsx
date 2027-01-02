@@ -5,7 +5,7 @@ interface TemplateShowcaseCardProps {
   readonly template: TemplateDefinition;
 }
 
-export function TemplateShowcaseCard({ template }: TemplateShowcaseCardProps) {
+export const TemplateShowcaseCard = ({ template }: TemplateShowcaseCardProps) => {
   return (
     <Link
       href="/templates"
@@ -33,5 +33,5 @@ export function TemplateShowcaseCard({ template }: TemplateShowcaseCardProps) {
       </div>
     </Link>
   );
-}
+};
 

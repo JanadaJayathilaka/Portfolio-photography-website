@@ -13,7 +13,7 @@ interface EditorWorkspaceProps {
   readonly projectId: string;
 }
 
-export function EditorWorkspace({ projectId }: EditorWorkspaceProps) {
+export const EditorWorkspace = ({ projectId }: EditorWorkspaceProps) => {
   const website = useEditorStore((s) => s.website);
   const isLoading = useEditorStore((s) => s.isLoading);
   const loadError = useEditorStore((s) => s.loadError);
@@ -113,4 +113,4 @@ export function EditorWorkspace({ projectId }: EditorWorkspaceProps) {
       </div>
     </div>
   );
-}
+};

@@ -10,11 +10,11 @@ interface TestimonialCardProps {
   readonly showAvatars: boolean;
 }
 
-export function TestimonialCard({
+export const TestimonialCard = ({
   item,
   variant,
   showAvatars,
-}: TestimonialCardProps) {
+}: TestimonialCardProps) => {
   if (variant === "featured") {
     return (
       <blockquote
@@ -96,5 +96,5 @@ export function TestimonialCard({
       </footer>
     </blockquote>
   );
-}
+};
 

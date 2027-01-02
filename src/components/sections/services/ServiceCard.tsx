@@ -9,7 +9,7 @@ interface ServiceCardProps {
   readonly showPrices: boolean;
 }
 
-export function ServiceCard({ item, showPrices }: ServiceCardProps) {
+export const ServiceCard = ({ item, showPrices }: ServiceCardProps) => {
   return (
     <article
       className="flex flex-col overflow-hidden border border-current/10"
@@ -54,5 +54,5 @@ export function ServiceCard({ item, showPrices }: ServiceCardProps) {
       </div>
     </article>
   );
-}
+};
 

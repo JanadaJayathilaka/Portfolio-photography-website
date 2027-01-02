@@ -22,7 +22,7 @@ const ABOUT_VARIANTS: readonly { value: AboutVariant; label: string }[] = [
   { value: "editorial", label: "Tinted Editorial Band" },
 ];
 
-export function AboutProperties({ section }: AboutPropertiesProps) {
+export const AboutProperties = ({ section }: AboutPropertiesProps) => {
   const updateSectionContent = useEditorStore((s) => s.updateSectionContent);
   const updateSectionSettings = useEditorStore((s) => s.updateSectionSettings);
 
@@ -99,4 +99,4 @@ export function AboutProperties({ section }: AboutPropertiesProps) {
       </FieldGroup>
     </div>
   );
-}
+};

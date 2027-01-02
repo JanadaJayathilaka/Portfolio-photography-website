@@ -11,12 +11,12 @@ interface ContactDetailsListProps {
   readonly isCentered: boolean;
 }
 
-export function ContactDetailsList({
+export const ContactDetailsList = ({
   content,
   settings,
   editable,
   isCentered,
-}: ContactDetailsListProps) {
+}: ContactDetailsListProps) => {
   return (
     <div className={`space-y-5 ${isCentered ? "w-full" : "@lg:col-span-5"}`}>
       {content.eyebrow && <Eyebrow themed>{content.eyebrow}</Eyebrow>}
@@ -86,5 +86,5 @@ export function ContactDetailsList({
       )}
     </div>
   );
-}
+};
 

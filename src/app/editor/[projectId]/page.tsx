@@ -10,7 +10,7 @@ async function EditorRouteContent({ params }: EditorPageProps) {
   return <EditorWorkspace projectId={projectId} />;
 }
 
-export default function EditorPage({ params }: EditorPageProps) {
+const EditorPage = ({ params }: EditorPageProps) => {
   return (
     <Suspense
       fallback={
@@ -22,4 +22,6 @@ export default function EditorPage({ params }: EditorPageProps) {
       <EditorRouteContent params={params} />
     </Suspense>
   );
-}
+};
+
+export default EditorPage;

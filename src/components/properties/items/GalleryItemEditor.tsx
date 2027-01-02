@@ -16,7 +16,7 @@ interface GalleryItemEditorProps {
   readonly onRemove: () => void;
 }
 
-export function GalleryItemEditor({
+export const GalleryItemEditor = ({
   item,
   isFirst,
   isLast,
@@ -25,7 +25,7 @@ export function GalleryItemEditor({
   onMoveUp,
   onMoveDown,
   onRemove,
-}: GalleryItemEditorProps) {
+}: GalleryItemEditorProps) => {
   return (
     <div className="rounded-lg border border-stone-200 bg-white p-2.5 shadow-2xs">
       <div className="flex gap-2.5">
@@ -92,4 +92,4 @@ export function GalleryItemEditor({
       </div>
     </div>
   );
-}
+};

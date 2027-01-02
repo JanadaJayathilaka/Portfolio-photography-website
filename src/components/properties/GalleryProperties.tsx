@@ -30,7 +30,7 @@ const GALLERY_VARIANTS: readonly { value: GalleryVariant; label: string }[] = [
   { value: "strip", label: "Horizontal Strip" },
 ];
 
-export function GalleryProperties({ section }: GalleryPropertiesProps) {
+export const GalleryProperties = ({ section }: GalleryPropertiesProps) => {
   const updateSectionContent = useEditorStore((s) => s.updateSectionContent);
   const updateSectionSettings = useEditorStore((s) => s.updateSectionSettings);
 
@@ -206,4 +206,4 @@ export function GalleryProperties({ section }: GalleryPropertiesProps) {
       />
     </div>
   );
-}
+};

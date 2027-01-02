@@ -35,7 +35,7 @@ function getServerProjectsSnapshot(): readonly ProjectSummary[] {
   return EMPTY_LIST;
 }
 
-export function RecentProjectsStrip() {
+export const RecentProjectsStrip = () => {
   const storedProjects = useSyncExternalStore(
     subscribeStorage,
     getClientProjectsSnapshot,
@@ -85,4 +85,4 @@ export function RecentProjectsStrip() {
       </div>
     </section>
   );
-}
+};

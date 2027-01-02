@@ -23,14 +23,14 @@ interface ImagePickerModalProps {
   readonly onApplyMultiple?: (images: readonly ImageRef[]) => void;
 }
 
-export function ImagePickerModal({
+export const ImagePickerModal = ({
   isOpen,
   currentImage,
   onClose,
   onApply,
   allowMultiple = false,
   onApplyMultiple,
-}: ImagePickerModalProps) {
+}: ImagePickerModalProps) => {
   const { assets, isUploading, error, clearError, uploadFiles, deleteAsset } =
     useMediaLibrary();
   const [tab, setTab] = useState<ImagePickerTab>("library");
@@ -170,4 +170,4 @@ export function ImagePickerModal({
       </div>
     </ModalShell>
   );
-}
+};

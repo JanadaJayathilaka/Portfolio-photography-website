@@ -9,11 +9,11 @@ interface ContactMinimalLayoutProps {
   readonly editable: boolean;
 }
 
-export function ContactMinimalLayout({
+export const ContactMinimalLayout = ({
   content,
   settings,
   editable,
-}: ContactMinimalLayoutProps) {
+}: ContactMinimalLayoutProps) => {
   return (
     <section id="contact" className="px-6 py-16 @md:px-12 @lg:px-16 @lg:py-24">
       <div className="mx-auto max-w-6xl border-t border-current/15 pt-12">
@@ -73,5 +73,5 @@ export function ContactMinimalLayout({
       </div>
     </section>
   );
-}
+};
 

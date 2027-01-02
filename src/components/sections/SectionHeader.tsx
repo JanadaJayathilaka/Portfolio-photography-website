@@ -8,13 +8,13 @@ interface SectionHeaderProps {
   readonly titleClassName?: string;
 }
 
-export function SectionHeader({
+export const SectionHeader = ({
   eyebrow,
   title,
   subtitle,
   centered = false,
   titleClassName = "text-3xl leading-tight font-normal @md:text-4xl",
-}: SectionHeaderProps) {
+}: SectionHeaderProps) => {
   return (
     <div
       className={`space-y-3 ${
@@ -30,4 +30,4 @@ export function SectionHeader({
       )}
     </div>
   );
-}
+};

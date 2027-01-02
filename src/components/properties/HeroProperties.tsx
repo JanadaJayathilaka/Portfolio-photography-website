@@ -24,7 +24,7 @@ const HERO_VARIANTS: readonly { value: HeroVariant; label: string }[] = [
   { value: "minimal", label: "Minimal Studio Frame" },
 ];
 
-export function HeroProperties({ section }: HeroPropertiesProps) {
+export const HeroProperties = ({ section }: HeroPropertiesProps) => {
   const updateSectionContent = useEditorStore((s) => s.updateSectionContent);
   const updateSectionSettings = useEditorStore((s) => s.updateSectionSettings);
 
@@ -119,4 +119,4 @@ export function HeroProperties({ section }: HeroPropertiesProps) {
       </FieldGroup>
     </div>
   );
-}
+};

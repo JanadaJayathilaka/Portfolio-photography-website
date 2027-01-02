@@ -9,7 +9,7 @@ interface AboutSplitProps {
   readonly settings: AboutSectionModel["settings"];
 }
 
-export function AboutSplit({ content, settings }: AboutSplitProps) {
+export const AboutSplit = ({ content, settings }: AboutSplitProps) => {
   const imageFirst = settings.variant === "split-left";
   const isEditorial = settings.variant === "editorial";
 
@@ -63,5 +63,5 @@ export function AboutSplit({ content, settings }: AboutSplitProps) {
       </div>
     </section>
   );
-}
+};
 
