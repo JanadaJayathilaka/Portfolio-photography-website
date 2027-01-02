@@ -14,6 +14,7 @@ export { FileTriggerButton } from "./FileTriggerButton";
 export { Eyebrow } from "./Eyebrow";
 export { Chip, type ChipVariant } from "./Chip";
 export { NavAnchorLink } from "./NavAnchorLink";
+export { BrandLogo, BRAND_ICON_URL } from "./BrandLogo";
 export {
   getButtonClasses,
   type ButtonRadius,

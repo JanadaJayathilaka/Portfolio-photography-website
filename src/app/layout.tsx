@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
 import { GOOGLE_FONT_VARIABLES } from "@/lib/theme/googleFonts";
+import { BRAND_ICON_URL } from "@/components/ui/BrandLogo";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Lumina — Photography Website Builder",
   description:
     "Create a refined photography portfolio in minutes. Choose from five editorial templates, customize every section visually, and preview across devices — no account required.",
+  icons: {
+    icon: BRAND_ICON_URL,
+    shortcut: BRAND_ICON_URL,
+    apple: BRAND_ICON_URL,
+  },
 };
 
 export default function RootLayout({

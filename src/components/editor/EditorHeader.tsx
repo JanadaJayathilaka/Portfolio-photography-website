@@ -8,7 +8,7 @@ import {
 } from "@/lib/importExport/projectSerializer";
 import { useEditorStore } from "@/store/editorStore";
 import { FeedbackBanner } from "@/components/common/FeedbackBanner";
-import { Button, ButtonLink } from "@/components/ui";
+import { BrandLogo, Button, ButtonLink } from "@/components/ui";
 import { DeviceSwitcher } from "./DeviceSwitcher";
 import { SaveStatusBadge } from "./SaveStatusBadge";
 import { HistoryControls } from "./HistoryControls";
@@ -87,6 +87,8 @@ export function EditorHeader() {
           </ButtonLink>
 
           <span className="h-4 w-px bg-stone-200" />
+
+          <BrandLogo size="sm" />
 
           <input
             type="text"
