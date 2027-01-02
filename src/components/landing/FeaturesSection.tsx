@@ -52,7 +52,7 @@ export function FeaturesSection() {
   return (
     <section
       id="features"
-      className="border-t border-stone-200 bg-white px-6 py-20 lg:px-10"
+      className="scroll-mt-16 border-t border-stone-200 bg-white px-6 py-20 lg:px-10"
     >
       <div className="mx-auto max-w-7xl">
         <div className="max-w-2xl">

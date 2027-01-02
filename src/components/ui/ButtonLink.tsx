@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 import {
@@ -26,6 +28,7 @@ export function ButtonLink({
   fullWidth = false,
   external = false,
   className = "",
+  onClick,
   children,
   ...props
 }: ButtonLinkProps) {
@@ -37,18 +40,35 @@ export function ButtonLink({
     className,
   });
 
-  if (external || href.startsWith("#")) {
+  if (href.startsWith("#")) {
+    const handleHashClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+      onClick?.(e);
+      if (e.defaultPrevented) return;
+      const target = document.getElementById(href.slice(1));
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.history.replaceState(null, "", href);
+    };
+
     return (
-      <a href={href} className={classes} {...props}>
+      <a href={href} onClick={handleHashClick} className={classes} {...props}>
+        {children}
+      </a>
+    );
+  }
+
+  if (external) {
+    return (
+      <a href={href} onClick={onClick} className={classes} {...props}>
         {children}
       </a>
     );
   }
 
   return (
-    <Link href={href} className={classes} {...props}>
+    <Link href={href} onClick={onClick} className={classes} {...props}>
       {children}
     </Link>
   );
 }
-

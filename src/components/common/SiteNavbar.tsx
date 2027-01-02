@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Aperture, ArrowRight } from "lucide-react";
-import { ButtonLink } from "@/components/ui";
+import { ButtonLink, NavAnchorLink } from "@/components/ui";
 
 export function SiteNavbar() {
   return (
@@ -19,15 +19,18 @@ export function SiteNavbar() {
           <Link href="/templates" className="transition hover:text-stone-900">
             Templates
           </Link>
-          <Link href="/#features" className="transition hover:text-stone-900">
+          <NavAnchorLink
+            sectionId="features"
+            className="transition hover:text-stone-900"
+          >
             Features
-          </Link>
-          <Link
-            href="/#how-it-works"
+          </NavAnchorLink>
+          <NavAnchorLink
+            sectionId="how-it-works"
             className="transition hover:text-stone-900"
           >
             How It Works
-          </Link>
+          </NavAnchorLink>
         </nav>
 
         <ButtonLink

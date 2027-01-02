@@ -27,7 +27,7 @@ export function HowItWorksSection() {
   return (
     <section
       id="how-it-works"
-      className="border-t border-stone-200 px-6 py-20 lg:px-10"
+      className="scroll-mt-16 border-t border-stone-200 px-6 py-20 lg:px-10"
     >
       <div className="mx-auto max-w-5xl text-center">
         <Eyebrow>Simple Workflow</Eyebrow>

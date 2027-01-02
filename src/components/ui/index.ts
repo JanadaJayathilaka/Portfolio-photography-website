@@ -13,6 +13,7 @@ export {
 export { FileTriggerButton } from "./FileTriggerButton";
 export { Eyebrow } from "./Eyebrow";
 export { Chip, type ChipVariant } from "./Chip";
+export { NavAnchorLink } from "./NavAnchorLink";
 export {
   getButtonClasses,
   type ButtonRadius,
