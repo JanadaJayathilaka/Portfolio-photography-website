@@ -4,14 +4,14 @@ import type { DeviceViewport } from "@/types";
 import { WebsiteRenderer } from "@/components/sections/WebsiteRenderer";
 import { useEditorStore } from "@/store/editorStore";
 
-function getCanvasWidthStyle(device: DeviceViewport): string {
+function getCanvasMaxWidth(device: DeviceViewport): string {
   switch (device) {
     case "desktop":
-      return "w-full max-w-[1360px]";
+      return "max-w-[1360px]";
     case "tablet":
-      return "w-[768px] max-w-full";
+      return "max-w-[768px]";
     case "mobile":
-      return "w-[390px] max-w-full";
+      return "max-w-[390px]";
   }
 }
 
@@ -31,18 +31,27 @@ export function EditorCanvas() {
       onClick={() => selectSection(null)}
     >
       <div
-        className={`mx-auto transition-all duration-300 ${getCanvasWidthStyle(device)} ${
+        className={`mx-auto w-full overflow-hidden bg-white transition-[max-width,border-radius,box-shadow,border-color] duration-300 ease-out will-change-[max-width] ${getCanvasMaxWidth(device)} ${
           isFramed
-            ? "overflow-hidden rounded-2xl border-4 border-stone-800 bg-white shadow-2xl"
-            : "overflow-hidden rounded-lg border border-stone-300 bg-white shadow-lg"
+            ? "rounded-2xl border border-stone-800 shadow-2xl ring-3 ring-stone-800"
+            : "rounded-lg border border-stone-300 shadow-lg ring-0 ring-transparent"
         }`}
       >
-        {isFramed && (
-          <div className="flex items-center justify-between border-b border-stone-200 bg-stone-900 px-4 py-1.5 text-[10px] font-medium tracking-wider text-stone-300 uppercase">
-            <span>{device} preview</span>
-            <span>{device === "tablet" ? "768px" : "390px"}</span>
+        <div
+          aria-hidden={!isFramed}
+          className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+            isFramed
+              ? "grid-rows-[1fr] opacity-100"
+              : "grid-rows-[0fr] opacity-0"
+          }`}
+        >
+          <div className="overflow-hidden">
+            <div className="flex items-center justify-between border-b border-stone-200 bg-stone-900 px-4 py-1.5 text-[10px] font-medium tracking-wider text-stone-300 uppercase">
+              <span>{isFramed ? `${device} preview` : "desktop preview"}</span>
+              <span>{device === "mobile" ? "390px" : "768px"}</span>
+            </div>
           </div>
-        )}
+        </div>
 
         <WebsiteRenderer
           website={website}

@@ -62,7 +62,7 @@ export function RecentProjectsStrip() {
           <div>
             <Eyebrow className="tracking-[0.2em]">Continue Working</Eyebrow>
             <h2 className="mt-1 font-sans text-2xl font-semibold tracking-tight text-stone-900">
-              Your Local Browser Projects
+              Portfolio Your Projects
             </h2>
           </div>
           <Link

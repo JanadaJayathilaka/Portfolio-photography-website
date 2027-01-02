@@ -65,18 +65,20 @@ export function PreviewClient({ projectId }: PreviewClientProps) {
   const isFramed = device !== "desktop";
   const frameClasses =
     device === "desktop"
-      ? "w-full"
+      ? "max-w-[1600px] rounded-none ring-0 ring-transparent shadow-none"
       : device === "tablet"
-        ? "w-[768px] max-w-full overflow-hidden rounded-2xl border-4 border-stone-900 shadow-2xl"
-        : "w-[390px] max-w-full overflow-hidden rounded-2xl border-4 border-stone-900 shadow-2xl";
+        ? "max-w-[768px] overflow-hidden rounded-2xl ring-4 ring-stone-900 shadow-2xl"
+        : "max-w-[390px] overflow-hidden rounded-2xl ring-4 ring-stone-900 shadow-2xl";
 
   return (
     <div
-      className={`min-h-screen ${
-        isFramed ? "bg-stone-200 p-4 sm:p-8" : "bg-white"
+      className={`min-h-screen transition-[background-color,padding] duration-300 ease-out ${
+        isFramed ? "bg-stone-200 p-4 sm:p-8" : "bg-white p-0"
       }`}
     >
-      <div className={`mx-auto transition-all duration-300 ${frameClasses}`}>
+      <div
+        className={`mx-auto w-full transition-[max-width,border-radius,box-shadow] duration-300 ease-out will-change-[max-width] ${frameClasses}`}
+      >
         <WebsiteRenderer website={website} editable={false} />
       </div>
 

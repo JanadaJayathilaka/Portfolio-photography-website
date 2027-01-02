@@ -25,10 +25,10 @@ export function TemplatePreviewModal({
 }: TemplatePreviewModalProps) {
   const frameWidthClass =
     device === "desktop"
-      ? "w-full max-w-[1360px]"
+      ? "max-w-[1360px]"
       : device === "tablet"
-        ? "w-[768px] max-w-full"
-        : "w-[390px] max-w-full";
+        ? "max-w-[768px]"
+        : "max-w-[390px]";
 
   return (
     <div
@@ -73,7 +73,7 @@ export function TemplatePreviewModal({
 
       <div className="flex-1 overflow-auto p-4 sm:p-6">
         <div
-          className={`mx-auto overflow-hidden rounded-lg bg-white shadow-2xl transition-all duration-300 ${frameWidthClass}`}
+          className={`mx-auto w-full overflow-hidden rounded-lg bg-white shadow-2xl transition-[max-width] duration-300 ease-out will-change-[max-width] ${frameWidthClass}`}
         >
           <WebsiteRenderer website={website} editable={false} />
         </div>

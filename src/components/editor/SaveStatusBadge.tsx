@@ -22,7 +22,7 @@ export function SaveStatusBadge({
       {status === "saved" && (
         <span className="inline-flex items-center gap-1 text-emerald-700">
           <CheckCircle2 className="h-3.5 w-3.5" />
-          Saved locally
+          Saved
         </span>
       )}
       {status === "error" && (
