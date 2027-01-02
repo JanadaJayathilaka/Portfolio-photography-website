@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import type { DeviceViewport, TemplateDefinition } from "@/types";
-import { parseImportedProjectJson } from "@/lib/importExport/projectSerializer";
 import { createProjectFromTemplate } from "@/lib/templates/templateFactory";
 import { templateRegistry } from "@/lib/templates/templateRegistry";
 import { projectRepository } from "@/lib/storage";
@@ -39,38 +38,13 @@ export function TemplateGalleryClient() {
     router.push(`/editor/${saved.data.id}`);
   };
 
-  const handleImportBackup = async (file: File | undefined) => {
-    if (!file) return;
-    try {
-      const text = await file.text();
-      const parsed = parseImportedProjectJson(text);
-      if (!parsed.ok || !parsed.website) {
-        setErrorMessage(parsed.error ?? "Invalid Lumina project file.");
-        return;
-      }
-      const saved = projectRepository.save({
-        ...parsed.website,
-        updatedAt: Date.now(),
-      });
-      if (!saved.ok) {
-        setErrorMessage(saved.error.message);
-        return;
-      }
-      router.push(`/editor/${saved.data.id}`);
-    } catch {
-      setErrorMessage("Could not read the selected backup file.");
-    }
-  };
-
   const previewWebsite = previewTemplate
     ? createProjectFromTemplate(previewTemplate)
     : null;
 
   return (
     <div className="mx-auto max-w-7xl px-6 py-12 lg:px-10 lg:py-16">
-      <TemplateGalleryHeader
-        onImportBackup={(file) => void handleImportBackup(file)}
-      />
+      <TemplateGalleryHeader />
 
       {errorMessage && (
         <FeedbackBanner

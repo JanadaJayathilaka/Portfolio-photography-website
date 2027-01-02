@@ -44,7 +44,7 @@ const FEATURES = [
     icon: HardDrive,
     title: "No Account Required",
     description:
-      "Start designing immediately. Changes auto-save locally in your browser with portable JSON export and import backups.",
+      "Start designing immediately. Changes auto-save locally in your browser so you can pick up right where you left off.",
   },
 ] as const;
 

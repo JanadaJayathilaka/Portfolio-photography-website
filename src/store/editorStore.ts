@@ -42,7 +42,6 @@ interface EditorStoreState {
   // Lifecycle actions
   loadProject: (projectId: string) => void;
   createProject: (templateId: string, customName?: string) => Website | null;
-  importProject: (imported: Website) => Website | null;
 
   // UI selection actions
   selectSection: (sectionId: string | null) => void;
@@ -192,36 +191,6 @@ export const useEditorStore = create<EditorStoreState>((set, get) => {
         saveStatus: "saved",
         saveError: null,
         history: INITIAL_HISTORY_STATE,
-      });
-
-      return saved.data;
-    },
-
-    importProject: (imported) => {
-      const current = get().website;
-      const projectToSave: Website = {
-        ...imported,
-        id: current?.id ?? imported.id,
-        updatedAt: Date.now(),
-      };
-
-      const saved = projectRepository.save(projectToSave);
-      if (!saved.ok) {
-        set({ saveStatus: "error", saveError: saved.error.message });
-        return null;
-      }
-
-      const nextHistory = current
-        ? recordHistorySnapshot(get().history, current)
-        : INITIAL_HISTORY_STATE;
-
-      set({
-        website: saved.data,
-        selectedSectionId: saved.data.sections[0]?.id ?? null,
-        inspectorMode: "section",
-        saveStatus: "saved",
-        saveError: null,
-        history: nextHistory,
       });
 
       return saved.data;

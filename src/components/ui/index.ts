@@ -10,7 +10,6 @@ export {
   SelectablePill,
   type SelectablePillVariant,
 } from "./SelectablePill";
-export { FileTriggerButton } from "./FileTriggerButton";
 export { Eyebrow } from "./Eyebrow";
 export { Chip, type ChipVariant } from "./Chip";
 export { NavAnchorLink } from "./NavAnchorLink";

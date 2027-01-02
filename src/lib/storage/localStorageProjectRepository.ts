@@ -31,7 +31,7 @@ function classifyStorageError(err: unknown, fallbackMessage: string): StorageErr
       return {
         code: "QUOTA_EXCEEDED",
         message:
-          "Browser storage is full. Export your project as a backup or delete older projects to free space.",
+          "Browser storage is full. Delete older projects to free space.",
       };
     }
     if (err.name === "SecurityError") {

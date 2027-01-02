@@ -17,9 +17,9 @@ const WORKFLOW_STEPS = [
   },
   {
     step: "03",
-    title: "Preview & Back Up",
+    title: "Preview Live",
     description:
-      "Inspect your portfolio across desktop, tablet, and mobile viewports and export JSON backups anytime.",
+      "Inspect your finished portfolio across desktop, tablet, and mobile viewports with one click.",
   },
 ] as const;
 
