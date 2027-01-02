@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 
 interface NavAnchorLinkProps {
   readonly pathname?: string;
-  readonly sectionId: string;
+  readonly sectionId?: string;
   readonly className?: string;
   readonly children: ReactNode;
 }
@@ -18,10 +18,19 @@ export function NavAnchorLink({
   children,
 }: NavAnchorLinkProps) {
   const currentPathname = usePathname();
-  const href = `${pathname === "/" ? "" : pathname}/#${sectionId}`;
+  const href = sectionId
+    ? `${pathname === "/" ? "" : pathname}/#${sectionId}`
+    : pathname;
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (currentPathname !== pathname) return;
+
+    if (!sectionId) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.history.replaceState(null, "", pathname);
+      return;
+    }
 
     const target = document.getElementById(sectionId);
     if (!target) return;
@@ -37,4 +46,3 @@ export function NavAnchorLink({
     </Link>
   );
 }
-

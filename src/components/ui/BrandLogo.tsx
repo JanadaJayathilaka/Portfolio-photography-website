@@ -13,7 +13,7 @@ export function BrandLogo({ size = "md", className = "" }: BrandLogoProps) {
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={BRAND_ICON_URL}
-      alt="Lumina logo"
+      alt="ULTIMATE RETOUCHER logo"
       width={64}
       height={64}
       className={`${sizeClass} shrink-0 rounded-lg object-contain ${className}`}

@@ -14,7 +14,6 @@ export function LandingHero({ templates }: LandingHeroProps) {
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-6">
             <Chip variant="outline">
-              <Sparkles className="h-3.5 w-3.5 text-amber-700" />
               Guest-Based · Zero Sign-Up Required
             </Chip>
             <h1 className="font-sans text-5xl leading-[1.08] font-semibold tracking-tight text-stone-900 sm:text-6xl">
